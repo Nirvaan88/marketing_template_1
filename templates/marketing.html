@@ -36,8 +36,9 @@
     .draggable { position: absolute; cursor: move; }
     .thumbnail-slider { display: flex; gap: 10px; overflow-x: auto; margin-top: 10px; padding-bottom: 30px; }
     .thumbnail-slider img { width: 100px; height: 100px; object-fit: cover; border: 2px solid transparent; cursor: pointer; }
-    .thumbnail-slider img:hover { border-color: #007bff; }
-
+    .thumbnail-slider img:hover { border-color: #007bff; } 
+   
+   
     #storeFooterName {
       position: absolute;
       bottom: 30px;
@@ -48,7 +49,8 @@
       color: #000;
       white-space: nowrap;
       transition: bottom 0.3s ease;
-    }
+    } 
+
     .store-address { display: inline-block; color: #000; font-weight: bold; font-size: 14px; margin-left: -20px; margin-right: 2px; }
     .separator { font-weight: bold; font-size: 20px; margin: 0 2px; line-height: 1; }
     .contact-logo {
@@ -246,25 +248,31 @@ function applyCombinedColor() {
   document.querySelectorAll('#contactCircle').forEach(c => c.setAttribute('fill', color));
 }
 
-// ---------------- Footer Font & Position ----------------
 function adjustFooterFontSize() {
   const footers = document.querySelectorAll("#storeFooterName");
   footers.forEach(footer => {
-    let textLength = footer.innerText.trim().length;
-    textLength += footer.querySelectorAll(".contact-logo").length * 10;
-    textLength += (footer.innerHTML.match(/\|/g) || []).length;
-    footer.style.fontSize = textLength <= 88 ? "15px" : "11px";
+    const textLength = footer.textContent.trim().length;
+    if(textLength > 100) {
+      footer.style.fontSize = "10px";
+    } else if(textLength > 60) {
+      footer.style.fontSize = "11px";
+    } else {
+      footer.style.fontSize = "12px";
+    }
   });
 }
+// ---------------- Footer Font & Position ----------------
+
+
 
 function adjustFooterPosition() {
   const footers = document.querySelectorAll("#storeFooterName");
   footers.forEach(footer => {
     const textLength = footer.textContent.trim().length;
-    footer.style.bottom = textLength > 128 ? "40px" : "30px";
+    // moved values slightly down compared to earlier defaults
+    footer.style.bottom = textLength > 128 ? "37px" : "34px";
   });
 }
-
 // ---------------- Template Upload ----------------
 document.getElementById("templateUpload").addEventListener("change", function(e) {
   const file = e.target.files[0];
