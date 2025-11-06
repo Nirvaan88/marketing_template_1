@@ -1,6 +1,6 @@
-<!DOCTYPE html>  
-<html>  
- <head>
+<!DOCTYPE html>
+<html>
+<head>
   <title>Marketing Template Editor</title>
   <style>
     body {
@@ -15,845 +15,879 @@
     .controls {
       width: 100%;
       max-width: 1200px;
-      margin-bottom: 30px;
+      margin-bottom: 45px;
       background: #fff;
       padding: 15px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     }
     .template-box {
-      width: 794px;             /* Fixed A4 width */
-      height: 1123px;           /* Fixed A4 height */
+      width: 794px;
+      height: 1123px;
       border: 2px dashed #aaa;
       background-color: transparent;
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
       position: relative;
-      overflow: hidden;         /* Disable scrolling */
+      overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
       margin: 0 auto;
     }
-    .draggable {
-      position: absolute;
-      cursor: move;
-    }
-    .thumbnail-slider {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      margin-top: 10px;
-      padding-bottom: 30px;
-    }
-    .thumbnail-slider img {
-      width: 100px;
-      height: 100px;
-      object-fit: cover;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-    .thumbnail-slider img:hover {
-      border-color: #007bff;
-     }
-
-
-  .contact-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-  vertical-align: middle;
-}
-#storeFooterName {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-57%);
-    text-align: center;
-    font-size: 12px;
-    color: #000;
-    white-space: nowrap;
-    transition: bottom 0.3s ease;
-  }
- .store-address {
-    display: inline-block;
-    color: #000;
-    font-weight: 700; 
-    font-weight: bold; 
-    font-size: 14px; 
-    margin-left: -4px;
-    margin-right: 2px; 
-    margin-left: -20px;
-    /* You can also set a default font size here if desired */
-  }
-.separator {
-    font-weight: bold;
-    font-size: 20px;
-    margin: 0 2px;     /* minimal space around | */
-    line-height: 1;
-}
-/* ✅ Contact logo mask (so it can be colored) */ 
-.contact-logo { display: inline-block;
-  width: 18px;
-  height: 18px;
-  background-color: #faf6f600; /* default */
-  /* -webkit-mask: url("/static/images/contact-logo.jpg") no-repeat center; 
- -webkit-mask-size: contain;
-  mask: url("/static/images/contact-logo.jpg") no-repeat center;  */
-  mask-size: contain; 
-  margin-right: 2px;
-  vertical-align: middle;
-  margin-left: 2px; }
- #storeFooterName {
-    text-align: left;
-  }
-  /* .contact-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #d4b68c00; /* light brown tone */
-  /* display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 14px;
-  border: 1px solid #b9986a;
-}  */ */
-/* .contact-logo-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-} */
-.black-filled {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #000; /* solid black circle */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.black-filled i {
-  color: #fff; /* white phone icon */
-  font-size: 18px;
-}
+    .draggable { position: absolute; cursor: move; }
+    .thumbnail-slider { display: flex; gap: 10px; overflow-x: auto; margin-top: 10px; padding-bottom: 30px; }
+    .thumbnail-slider img { width: 100px; height: 100px; object-fit: cover; border: 2px solid transparent; cursor: pointer; }
+    .thumbnail-slider img:hover { border-color: #007bff; } 
+   
+   
+ 
 #storeFooterName {
   position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-57%);
-  text-align: center;
-  transition: bottom 0.3s ease; /* smooth upward motion */
+  bottom: 32px;             /* moved up slightly to ensure descenders show */
+  left: 43% !important;     /* default 45%, reduced for left shift */
+  transform: translateX(-48%) !important;  /* shift more to left */
+  text-align: left;         /* align text to left */
+  color: #111;             /* use a consistent dark color for footer text */
+  font-size: 15px;         /* base font-size for footer (children will inherit) */
+  white-space: nowrap;     /* keep on one line */
+  transition: bottom 0.2s ease, font-size 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 1px;               /* reduced gap between elements */
+  justify-content: flex-start; /* align children to left */
+  padding: 6px 8px 8px;    /* increased bottom padding */
+  box-sizing: border-box;
+  max-width: 96%;          /* increased max-width to accommodate longer addresses */
+  pointer-events: none;
+  overflow: visible;       /* ensure descenders are visible */
 }
-  .contact-icon {
-    width: 40px;
-    height: 40px;
-    background-color: black; /* black background */
-    border-radius: 50%; /* circular shape */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 
-  .contact-icon i {
-    color: white; /* white handset */
-    font-size: 20px;
-  }
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+
+
+.store-address {
+  display: inline-block;
+  color: inherit;            /* inherit footer color for consistency */
+  margin: 0 0px 0 -6px;     /* reduced right margin to minimize space */
+  font-weight: 800;   /* stronger emphasis */
+  font-size: inherit; /* inherit from footer so JS resizing affects it */
+  line-height: 1.3;         /* increased line height for better descender visibility */
+  white-space: nowrap;
+  overflow: visible;        /* show full text including descenders */
+  text-overflow: unset;     /* ensure no text is clipped */
+  pointer-events: auto;
+  max-width: 85%;          /* increased max-width to show full address */
+  padding-bottom: 2px;     /* add space for descenders */
+  min-width: min-content;  /* ensure content doesn't shrink below its minimum width */
+  position: relative;      /* enable positioning */
+  top: 2px;               /* move down slightly */
+}
+
+.separator {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;          /* normal line-height to align with address */
+  color: inherit; /* ensure same dark color */
+  margin: 0 1px;           /* tighten space around separator */
+}
+
+.contact-logo {
+  display: inline-flex;
+  width: 17px;             /* minimized size */
+  height: 17px;            /* minimized size */
+  align-items: center;
+  justify-content: center;
+  margin-right: 0px;
+  border-radius: 50%;
+  background: #000;        /* black background */
+  padding: 0;              /* remove padding to keep it compact */
+  box-sizing: content-box;
+}
+
+/* Icon path stays white; circle fill will be controlled by JS so it's themeable */
+.contact-logo .contact-icon,
+.contact-logo #contactIcon {
+  fill: #fff !important;
+  stroke: #fff !important;
+}
+
+
+#contactCircle {
+  r: 12;
+  transform: scale(0.85);     /* reduce inner circle slightly */
+  transform-origin: center;
+}
+
+#contactIcon {
+  transform: scale(0.8) translate(3px, 3px); /* make phone glyph smaller */
+  transform-origin: center;
+}
+
+
+.store-mobile {
+  display: inline-block;
+  color: inherit;      /* match footer color */
+  font-weight: 800; /* make mobile number bold */
+  font-size: inherit; /* inherit from footer */
+  margin-left: 1px;
+}
+
+.store-address { line-height: 1.25; padding-bottom: 2px; overflow: visible; }
+/* Only shift the store address left inside the footer
+#storeFooterName .store-address {
+  margin-left: -24px !important;  /* tweak: -10 to -40 as needed */
+  /* margin-right: 6px;              /* keep your existing right gap */
+/* } */ */ */
+
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 </head>
 <body>
-  <h1>Marketing Template Editor</h1>
-  <div class="controls">
-    <div>
-      <label>Upload Background Image:</label>
-      <input type="file" id="bgUpload" accept="image/*">
-    </div>
-   
-<div>
-      <label>Choose Background Color:</label>
-      <input type="color" id="bgColor">
-      <button onclick="applyColor()">Apply Color</button>
-    </div>
-    <div class="contact-logo-container">
-    
-  <div class="contact-circle">
-  <p>logo</p>
-    <i class="fa fa-phone"></i>
-  </div>
-  <span class="contact-text">Contact</span>
-</div>
 
-   <div>
-      <label>Upload Logo:</label>
-      <input type="file" id="logoUpload" accept="image/*">
-  </div>
-    <div>
-   <label>Combined Color:</label>
-   <input type="color" id="combinedColor" value="#000000">
-   <button type="button" onclick="applyCombinedColor()">Apply Combined Color</button>
-</div>
+<h1>Marketing Template Editor</h1>
+<div class="controls">
   <div>
-  <label>Contact Logo Color:</label>
-  <input type="color" id="contactLogoColor" value="#000000">
-  <label>Store Name Color:</label>
-  <input type="color" id="storeNameColor" value="#000000">
-  <button type="button" onclick="applyColors()">Apply Colors</button>
-  <button onclick="downloadEachTemplateA4()">Download All Templates (Separate PDFs)</button>
-
- </div>
+    <label>Upload Background Image:</label>
+    <input type="file" id="bgUpload" accept="image/*">
+  </div>
+  <div>
+    <label>Choose Background Color:</label>
+    <input type="color" id="bgColor">
+    <button onclick="applyColor()">Apply Color</button>
+  </div>
+  <div>
+    <label>Upload Logo:</label>
+    <input type="file" id="logoUpload" accept="image/*">
+  </div>
 
   <div>
-  <label>Add Footer Text:</label>
-  <input type="text" id="footerName" placeholder="Store Name">
-
-  <label>WhatsApp Number:</label>
-  <input type="text" id="footerWhatsApp" placeholder="WhatsApp Number">
-
-  <button type="button" onclick="updateFooterInfo()">Update Footer Text & WhatsApp</button>
-</div>
+    <label>Combined Color:</label>
+    <input type="color" id="combinedColor" value="#000000">
+    <button type="button" onclick="applyCombinedColor()">Apply Combined Color</button>
+  </div>
 <div>
-      <button onclick="downloadPNG()">Download PNG</button>
-      <button onclick="downloadPDF()">Download (A4)</button>
-    </div>
-    <div style="margin-top:15px;">
+  <label for="stateFilter">Select State:</label>
+  <select id="stateFilter">
+    <option value="">-- All States --</option>
+  </select>
+  <button type="button" id="generateStateTemplates">Generate Templates</button>
+</div>
+
+<div>
+  <label>Upload Stores Excel (.xlsx/.xls/.csv):</label>
+  <input type="file" id="storesExcel" accept=".xlsx,.xls,.csv">
+</div>
+
+<div>
+  <label>Footer Text & Logo Color:</label>
+  <input type="color" id="footerTextColor" value="#9A6C0C">
+  <button type="button" onclick="applyFooterColor()">Apply Footer Color</button>
+</div>
+
+
+
+
+  <div>
+    <label>Contact Logo Color:</label>
+    <input type="color" id="contactLogoColor" value="#000000">
+    <label>Store Name Color:</label>
+    <input type="color" id="storeNameColor" value="#000000">
+    <button type="button" onclick="applyColors()">Apply Colors</button>
+    <button onclick="downloadEachTemplateA4()">Download All Templates (Separate PDFs)</button>
+  </div>
+  <div>
+    <label>Add Footer Text:</label>
+    <input type="text" id="footerName" placeholder="Store Name">
+    <label>WhatsApp Number:</label>
+    <input type="text" id="footerWhatsApp" placeholder="WhatsApp Number">
+    <button type="button" onclick="updateFooterInfo()">Update Footer Text & WhatsApp</button>
+  </div>
+  <div>
+    <button onclick="downloadPNG()">Download PNG</button>
+    <button onclick="downloadPDF()">Download (A4)</button>
     <button onclick="downloadTemplate('templateBox', 'png')">Download Template as PNG</button>
     <button onclick="downloadTemplate('templateBox', 'pdf')">Download Template as PDF</button>
   </div>
-   <div style="margin: 20px 0; width:100%; max-width:1200px; background:#fff; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+  <div style="margin-top: 10px;">
+  <button onclick="downloadAllTemplatesA4()">📄 Download All Templates in A4 Size</button>
+</div>
+
+  
+
+  <div style="margin: 20px 0; width:100%; max-width:1200px; background:#fff; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
     <label>Upload Custom Template:</label>
     <input type="file" id="templateUpload" accept="image/*">
   </div>
-  <div id="templateBox" class="template-box">
-    <!-- Default store name + footer -->
-    <p id="storeFooterName">Default Store Name</p>
-    
-
-    <div id="storeFooter"></div>
-  </div>
-
-
-<div id="anotherTemplateContainer" class="another-template">
 </div>
 
-  <!-- Third template area -->
-  <div id="templatesContainer" style="margin-top:10px;"></div>
+<div id="templateBox" class="template-box">
+  <p id="storeFooterName">Default Store Name</p>
+  <div id="storeFooter"></div>
+</div>
 
+<div id="templatesContainer" style="margin-top:10px;"></div>
+<h2>Templates</h2>
+<div class="thumbnail-slider" id="templateSlider"></div>
+<h2>Products</h2>
+<div class="thumbnail-slider" id="productSlider"></div>
+<h2>Banners</h2>
+<div class="thumbnail-slider" id="bannerSlider"></div>
 
-  <h2>Templates</h2>
-  <div class="thumbnail-slider" id="templateSlider"></div>
-
-  <h2>Products</h2>
-  <div class="thumbnail-slider" id="productSlider"></div>
-
-  <h2>Banners</h2>
-  <div class="thumbnail-slider" id="bannerSlider"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-  <script>
-    const templateBox = document.getElementById("templateBox");
-    const templateSlider = document.getElementById("templateSlider");
-    const productSlider = document.getElementById("productSlider");
-    const bannerSlider = document.getElementById("bannerSlider");
-
-    function makeDraggable(el) {
-      el.onmousedown = function(e) {
-        e.preventDefault();
-        let shiftX = e.clientX - el.getBoundingClientRect().left;
-        let shiftY = e.clientY - el.getBoundingClientRect().top;
-        function moveAt(pageX, pageY) {
-          el.style.left = pageX - shiftX - templateBox.getBoundingClientRect().left + "px";
-          el.style.top = pageY - shiftY - templateBox.getBoundingClientRect().top + "px";
-        }
-        function onMouseMove(e) {
-          moveAt(e.pageX, e.pageY);
-        }
-        document.addEventListener("mousemove", onMouseMove);
-        document.onmouseup = function() {
-          document.removeEventListener("mousemove", onMouseMove);
-          document.onmouseup = null;
-        };
-      };
-      el.ondragstart = function() { return false; };
-    }
-
-    document.getElementById("bgUpload").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          templateBox.style.backgroundImage = `url(${ev.target.result})`;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    function applyColor() {
-      const color = document.getElementById("bgColor").value;
-      templateBox.style.backgroundImage = "";
-      templateBox.style.backgroundColor = color;
-    }
-
-    document.getElementById("logoUpload").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const logo = document.createElement("img");
-          logo.src = ev.target.result;
-          logo.className = "draggable";
-          logo.style.width = "150px";
-          logo.style.height = "auto";
-          logo.style.top = "20px";
-          logo.style.left = "20px";
-          templateBox.appendChild(logo);
-          makeDraggable(logo);
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    function addFooter() {
-      const storeNameInput = document.getElementById("footerName").value;
-      const storeNameEl = document.getElementById("storeFooterName");
-      storeNameEl.textContent = storeNameInput || "Default Store Name";
-    }
-
-    async function downloadPNG() {
-      const canvas = await html2canvas(templateBox);
-      const link = document.createElement("a");
-      link.download = "template.png";
-      link.href = canvas.toDataURL();
-      link.click();
-    }
-
-    async function downloadPDF() {
-      const { jsPDF } = window.jspdf;
-      const canvas = await html2canvas(templateBox, { scale: 2 });
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "pt", "a4");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      pdf.addImage(imgData, "PNG", 0, 0, pageWidth, pageHeight);
-      pdf.save("template.pdf");
-    }
-
-    // Preloaded templates
-    const preloadedTemplates = ["template1.jpg", "template2.jpg"];
-    preloadedTemplates.forEach(src => {
-      const slide = document.createElement("img");
-      slide.src = src;
-      templateSlider.appendChild(slide);
-      slide.addEventListener("click", function() {
-        templateBox.style.width = "794px";
-        templateBox.style.height = "1123px";
-        templateBox.style.margin = "0 auto";
-        templateBox.style.display = "block";
-        templateBox.style.backgroundImage = `url(${src})`;
-        templateBox.style.backgroundSize = "cover";
-        templateBox.style.backgroundPosition = "center";
-        templateBox.style.backgroundRepeat = "no-repeat";
-        Array.from(templateBox.children).forEach(child => {
-          if (child.id !== "storeFooter" && child.id !== "storeFooterName") child.remove();
-        });
-      });
-    });
-
-    // Custom template upload
-    document.getElementById("templateUpload").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const slide = document.createElement("div");
-          slide.className = "slide";
-          slide.innerHTML = `<img src="${ev.target.result}" alt="Custom Template">
-                             <div class="name">Custom Template</div>`;
-          slide.addEventListener("click", function() {
-            templateBox.style.width = "794px";
-            templateBox.style.height = "1123px";
-            templateBox.style.margin = "0 auto";
-            templateBox.style.display = "block";
-            templateBox.style.backgroundImage = `url(${ev.target.result})`;
-            templateBox.style.backgroundSize = "cover";
-            templateBox.style.backgroundPosition = "center";
-            templateBox.style.backgroundRepeat = "no-repeat";
-            Array.from(templateBox.children).forEach(child => {
-              if (child.id !== "storeFooter" && child.id !== "storeFooterName") child.remove();
-            });
-            if (!document.getElementById("storeFooterName")) {
-              const nameEl = document.createElement("p");
-              nameEl.id = "storeFooterName";
-              nameEl.textContent = "Default Store Name";
-              templateBox.appendChild(nameEl);
-            }
-          });
-          templateSlider.appendChild(slide);
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  </script>
-  <script>
-  function applyStoreNameColor() {
-    const color = document.getElementById("storeNameColor").value;
-    const storeName = document.getElementById("storeFooterName");
-    if (storeName) {
-      storeName.style.color = color;
-    }
-  }
-</script>
 <script>
+const templateBox = document.getElementById("templateBox");
+const templateSlider = document.getElementById("templateSlider");
+
+function makeDraggable(el) {
+  el.onmousedown = function(e) {
+    e.preventDefault();
+    let shiftX = e.clientX - el.getBoundingClientRect().left;
+    let shiftY = e.clientY - el.getBoundingClientRect().top;
+    function moveAt(pageX, pageY) {
+      el.style.left = pageX - shiftX - templateBox.getBoundingClientRect().left + "px";
+      el.style.top = pageY - shiftY - templateBox.getBoundingClientRect().top + "px";
+    }
+    function onMouseMove(e) { moveAt(e.pageX, e.pageY); }
+    document.addEventListener("mousemove", onMouseMove);
+    document.onmouseup = function() {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.onmouseup = null;
+    };
+  };
+  el.ondragstart = () => false;
+}
+
+document.getElementById("bgUpload").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    const reader = new FileReader();
+    reader.onload = ev => { templateBox.style.backgroundImage = `url(${ev.target.result})`; };
+    reader.readAsDataURL(file);
+  }
+});
+
+function applyColor() {
+  const color = document.getElementById("bgColor").value;
+  templateBox.style.backgroundImage = "";
+  templateBox.style.backgroundColor = color;
+}
+
+document.getElementById("logoUpload").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const logo = document.createElement("img");
+      logo.src = ev.target.result;
+      logo.className = "draggable";
+      logo.style.width = "150px"; logo.style.height = "auto";
+      logo.style.top = "20px"; logo.style.left = "20px";
+      templateBox.appendChild(logo);
+      makeDraggable(logo);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+async function downloadPNG() {
+  const canvas = await html2canvas(templateBox);
+  const link = document.createElement("a");
+  link.download = "template.png";
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+
+// ---------------- Footer & Color Functions ----------------
 function updateFooterInfo() {
   const storeNameVal = document.getElementById("footerName").value.trim() || "Store Name";
   const whatsappVal = document.getElementById("footerWhatsApp").value.trim();
-
-  // WhatsApp SVG logo with adjusted size
-  const waSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14" style="vertical-align: middle;">
-                   <path d="M16 .7C7.6.7.7 7.6.7 16c0 2.8.7 5.6 2.1 8L.7 31.3l7.5-2.1A15.3 15.3 0 0 0 16 31.3C24.4 31.3 31.3 24.4 31.3 16S24.4.7 16 .7zM24.3 20.3c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.2.4-1 1.2-1.2 1.5-.2.3-.4.3-.8.1s-1.6-.6-3.1-1.9c-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.8-.6l-.7-.02c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9 0 1.7 1.3 3.4 1.5 3.6.2.2 2.5 3.1 6 4.7 3.5 1.5 3.5 1 4.2.9.6-.1 2.1-.9 2.4-1.7.3-.9.3-1.6.2-1.8-.1-.1-.3-.2-.7-.4z"/>
-                 </svg>`;
-
-  // Thicker, taller separator |, minimal spacing
-  const separator = `<span style="font-weight:bold; font-size:18px; display:inline-block; transform:scaleY(1.3); margin:0 2px;">|</span>`;
-
-  // Update footer
-  const footerEl = document.getElementById("storeFooterName");
-  footerEl.innerHTML = `${storeNameVal}${separator}${waSvg} ${whatsappVal}`;
-}
-</script>
-<script>
-  function updateFooterInfo() {
-  const storeNameVal = document.getElementById("footerName").value.trim() || "Default Store Name";
-  const whatsappVal = document.getElementById("footerWhatsApp").value.trim();
-  const separator = `<span style="font-weight:bold; font-size:18px; margin:0 6px;">|</span>`;
-
-  // Use a span with .contact-logo class for coloring
-  const contactLogo = `<img src="/static/images/contact-logo.svg" alt="Contact Logo" class="contact-logo">`;
-  
+  const separator = `<span class="separator">|</span>`;
+  const contactLogo = `<span class="contact-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <circle id="contactCircle" cx="12" cy="12" r="12" fill="#000"/>
+          <path id="contactIcon" d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.48 2.53.73 3.88.73a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.25 2.67.73 3.88.12.28.07.61-.21 1.11l-2.2 2.2z" fill="#fff"/>
+      </svg>
+    </span>`;
   let footerHTML = storeNameVal;
-  if (whatsappVal) footerHTML += separator + contactLogo + whatsappVal;
+  if(whatsappVal) footerHTML += separator + contactLogo + whatsappVal;
 
   const footerEl = document.getElementById("storeFooterName");
-  if (footerEl) {
+  if(footerEl) {
     footerEl.innerHTML = footerHTML;
-    footerEl.style.whiteSpace = "nowrap";
     footerEl.style.display = "flex";
     footerEl.style.alignItems = "center";
-    footerEl.style.gap = "4px";
+    footerEl.style.gap = "2px";
+    footerEl.style.whiteSpace = "nowrap";
   }
+  adjustFooterFontSize();
+  adjustFooterPosition();
 }
-</script>
-<script>
-  function applyCombinedColor() {
-    const color = document.getElementById("combinedColor").value;
-    
-    // Update store name text color directly.
-    const storeName = document.getElementById("storeFooterName");
-    if (storeName) {
-      storeName.style.color = color;
-    }
-    
-    // For the contact logo, use a drop-shadow filter to "tint" the image.
-    // This method works best if the original logo is monochrome (pure black).
-    const logos = document.querySelectorAll('img[alt="Contact Logo"]');
-    logos.forEach(function(logo) {
-      // The filter below converts the logo to pure black (brightness(0) saturate(100%))
-      // then applies a drop-shadow with the chosen color.
-      logo.style.filter = `brightness(0) saturate(100%) drop-shadow(0 0 0 ${color})`;
-    });
-  }
-</script>
-<script>
 function applyColors() {
-  // Store Name color
   const storeNameColor = document.getElementById("storeNameColor").value;
   const storeName = document.getElementById("storeFooterName");
-  if (storeName) storeName.style.color = storeNameColor;
+  if(storeName) storeName.style.color = storeNameColor;
 
-  // Contact Logo color
   const logoColor = document.getElementById("contactLogoColor").value;
-  const logos = document.querySelectorAll('.contact-logo');
-  logos.forEach(logo => {
-    logo.style.backgroundColor = logoColor; // works live!
-  });
-}
-</script>
-<script>
-  function applyCombinedColor() {
-    // Get the chosen color from the color picker.
-    const color = document.getElementById("combinedColor").value;
-    
-    // Update the store name text color.
-    const storeName = document.getElementById("storeFooterName");
-    if (storeName) {
-      storeName.style.color = color;
-    }
-    
-    // For the contact logo, apply a CSS filter that tints the image.
-    // The drop-shadow filter here uses a small blur (3px) so that the chosen color is visible.
-    const logos = document.querySelectorAll('img[alt="Contact Logo"]');
-    logos.forEach(logo => {
-      // This filter first forces the logo to black (brightness(0) saturate(100%))
-      // then applies the tint using a drop-shadow with the chosen color.
-      logo.style.filter = `brightness(0) saturate(100%) drop-shadow(0 0 3px ${color})`;
-    });
-  }
-</script>
-<script>
-function updateFooterInfo() {
-  const storeNameVal = document.getElementById("footerName").value.trim() || "Store Name";
-  const whatsappVal = document.getElementById("footerWhatsApp").value.trim();
+  // Keep contact circle (background) fixed as black and icon fixed as white
+  document.querySelectorAll('#contactIcon, .contact-icon').forEach(p => p.setAttribute('fill', '#fff'));
 
-  // Separator and contact logo
-  const separator = `<span class="separator">|</span>`;
-  const contactLogo =`<img src="/static/images/contact-logo.svg" alt="Contact Logo" class="contact-logo">`;
-  
-
-  // Footer content
-  let footerHTML = storeNameVal;
-  if (whatsappVal) footerHTML += separator + contactLogo + whatsappVal;
-
-  const footerEl = document.getElementById("storeFooterName");
-  if (footerEl) {
-    footerEl.innerHTML = footerHTML;
-    footerEl.style.display = "flex";
-    footerEl.style.alignItems = "center";
-    footerEl.style.gap = "2px";      // minimal spacing
-    footerEl.style.whiteSpace = "nowrap";
-  }
-}
-</script>
-<script>
-// Auto-adjust footer font size based on text length + logo + separator
-function adjustFooterFontSize() {
-  const footer = document.getElementById("storeFooterName");
-  if (!footer) return;
-
-  // Base text length
-  let textLength = footer.innerText.length;
-
-  // Add 10 chars for each logo inside footer
-  const logoCount = footer.querySelectorAll("img").length;
-  textLength += logoCount * 10;
-
-  // Add 1 char for each "|" separator
-  const separatorCount = (footer.innerHTML.match(/\|/g) || []).length;
-  textLength += separatorCount;
-
-  // Font size rules
-  if (textLength <= 88) {
-    footer.style.fontSize = "15px";   // large font for short
-  } else if (textLength <= 128) {
-    footer.style.fontSize = "11px";   // medium font
-  } else {
-    footer.style.fontSize = "11px";   // small font for long
-  }
+  // 👇 new line: make mobile number dark
+  document.querySelectorAll('.store-mobile').forEach(m => m.style.color = '#000');
 }
 
-// Re-run font adjustment whenever footer updates
-const originalUpdateFooterInfo = window.updateFooterInfo || function(){};
-window.updateFooterInfo = function() {
-  originalUpdateFooterInfo();  
-  adjustFooterFontSize();     
-};
+// function applyFooterColor() {
+//   const footerColor = document.getElementById("footerTextColor").value;
 
-// Run on first load also
-window.addEventListener("load", adjustFooterFontSize);
-</script>
-<script>
-oterEl = clone.querySelector("#storeFooterName");
+//   // 🏢 store address & 📞 mobile number color
+//   document.querySelectorAll(".store-address, .store-mobile").forEach(el => {
+//     el.style.color = footerColor;
+//     el.style.fontWeight = "700";
+//   });
+
+//   // also apply the footer color to the contact logo circle (background)
+//   document.querySelectorAll('.contact-circle, #contactCircle').forEach(c => c.setAttribute('fill', footerColor));
 
 
-window.addEventListener("load", () => {
-  fetch("/static/storeaddress.json")
-    .then(response => response.json())
-    .then(data => {
-      const templateContainer = document.getElementById("templatesContainer");
-      const originalTemplate = document.getElementById("templateBox");
-      if (!originalTemplate) return;
+//     // | Separator color
+//   document.querySelectorAll(".separator").forEach(sep => {
+//     sep.style.color = footerColor;
+//     sep.style.fontWeight = "700";
+//   });
 
-      templateContainer.innerHTML = "";
-      data.forEach(store => {
-        const clone = originalTemplate.cloneNode(true);
-        const footerEl = clone.querySelector("#storeFooterName");
-        if (footerEl) {
-          footerEl.innerHTML = `
-            <span class="store-address">${store.address}</span>
-            <span class="separator">|</span>
-           
-              <img src="images/contact-logo.svg" alt="Contact Logo" class="contact-logo">
-          <span class="store-mobile">${store.mobile_number}</span>;
-
-          
+//   // ☎️ phone icon stays white always
+//   document.querySelectorAll(".contact-icon").forEach(p => {
+//     p.setAttribute("fill", "#ffffff");
+//   });
  
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#000" viewBox="0 0 24 24">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 
-             10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 
-             8-8 8 3.59 8 8-3.59 8-8 8z"/>
-  </svg>
-</span>
-            <span class="store-mobile">${store.mobile_number}</span>
-          `;
-        }
-        templateContainer.appendChild(clone);
-      });
+// }
 
-      // ✅ Move footer after clone creation
-      // adjustFooterAppearance();
-      adjustFooterPosition();
-    
-    })
-    .catch(console.error);
-});
-</script>
-<script>
-  // Assume preloadedTemplates is defined as an array of image file names.
-  preloadedTemplates.forEach(src => {
-    const slide = document.createElement("img");
-    slide.src = src;
-    templateSlider.appendChild(slide);
-    slide.addEventListener("click", function() {
-      // Select all elements with the class "template-box"
-      const boxes = document.querySelectorAll(".template-box");
-      boxes.forEach(box => {
-         box.style.width = "794px";      // Fixed A4 width
-         box.style.height = "1123px";      // Fixed A4 height
-         box.style.margin = "0 auto";
-         box.style.display = "block";
-         box.style.backgroundImage = `url(${src})`;
-         box.style.backgroundSize = "cover";
-         box.style.backgroundPosition = "center";
-         box.style.backgroundRepeat = "no-repeat";
-         // Optionally, remove any children that are not needed.
-         Array.from(box.children).forEach(child => {
-           if (child.id !== "storeFooter" && child.id !== "storeFooterName") {
-             child.remove();
-           }
-         });
-      });
-    });
-  });
-</script>
-<script>
-  document.getElementById("templateUpload").addEventListener("change", function(e) {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        // Get all template boxes
-        const allTemplateBoxes = document.querySelectorAll(".template-box");
-        allTemplateBoxes.forEach(function(box) {
-          // Set A4 dimensions and basic styling
-          box.style.width = "794px";
-          box.style.height = "1123px";
-          box.style.margin = "0 auto";
-          box.style.display = "block";
-          // Set the custom template background image
-          box.style.backgroundImage = `url(${ev.target.result})`;
-          box.style.backgroundSize = "cover";
-          box.style.backgroundPosition = "center";
-          box.style.backgroundRepeat = "no-repeat";
-          // Optionally, remove any children elements that are not part of your footer
-          Array.from(box.children).forEach(child => {
-            if (child.id !== "storeFooter" && child.id !== "storeFooterName") {
-              child.remove();
-            }
-          });
-          // If no store footer name exists, create one (if desired)
-          if (!box.querySelector("#storeFooterName")) {
-            const nameEl = document.createElement("p");
-            nameEl.id = "storeFooterName";
-            nameEl.textContent = "Default Store Name";
-            box.appendChild(nameEl);
-          }
-        });
-      };
-      reader.readAsDataURL(file);
-    }
-  });
-</script>
-<script>
-  window.addEventListener("load", () => {
-    fetch("/static/storeaddress.json")
-      .then(response => response.json())
-      .then(data => {
-        const templateContainer = document.getElementById("templatesContainer");
-        const originalTemplate = document.getElementById("templateBox");
-        if (!originalTemplate) {
-          console.error("Original template with id 'templateBox' not found.");
-          return;
-        }
-        templateContainer.innerHTML = "";
-        data.forEach(store => {
-          const clone = originalTemplate.cloneNode(true);
-          const footerEl = clone.querySelector("#storeFooterName");
-          if (footerEl) {
-            footerEl.innerHTML = `
-              <span class="store-address">${store.address}</span>
-              <span class="separator">|</span>
-        
-              <img src="/static/images/contact-logo.svg" alt="Contact Logo" class="contact-logo">
-              <span class="store-mobile">${store.mobile_number}</span>
-            `;
-            footerEl.style.display = "flex";
-            footerEl.style.alignItems = "center";
-            footerEl.style.gap = "2px";
-            footerEl.style.whiteSpace = "nowrap";
-          }
-          templateContainer.appendChild(clone);
-        });
-        // adjustFooterAppearance();
-        adjustFooterPosition();
-     
-        // shiftLongAddress(); // Adjust addresses after appending clones
-      })
-      .catch(error => console.error("Error fetching storeaddress.json:", error));
-  });
-</script>
-<script>
-  function adjustFooterFontSize() {
-    // Select all footer elements assigned (each clone gets a #storeFooterName);
-    // In a strict HTML scenario, IDs should be unique, so if needed use a class instead.
-    const footers = document.querySelectorAll("#storeFooterName");
-    footers.forEach(footer => {
-      // Get the plain text length (remove any extra whitespace)
-      const textLength = footer.textContent.trim().length;
-      let newFontSize;
-      // Adjust font size based on the length
-      if (textLength < 88) {
-        newFontSize = "15px";   // Larger font for short text
-      } else if (textLength <= 128) {
-        newFontSize = "18px";   // Medium font size
-      } else {
-        newFontSize = "11px";  // Smaller font for long text
-      }
-      footer.style.fontSize = newFontSize;
-    });
-  }
 
-  // Call adjustFooterFontSize after you update the footer in the JSON fetch block
-  window.addEventListener("load", () => {
-    fetch("/static/storeaddress.json")
-      .then(response => response.json())
-      .then(data => {
-        const templateContainer = document.getElementById("templatesContainer");
-        const originalTemplate = document.getElementById("templateBox");
-        if (!originalTemplate) {
-          console.error("Original template with id 'templateBox' not found.");
-          return;
-        }
-        templateContainer.innerHTML = "";
-        data.forEach(store => {
-          const clone = originalTemplate.cloneNode(true); // deep clone
-          const footerEl = clone.querySelector("#storeFooterName");
-          if (footerEl) {
-            footerEl.innerHTML = `
-              ${store.address} 
-              <span class="separator">|</span> 
-              <span class="contact-logo"></span> 
-              <span>${store.mobile_number}</span>
-            `;
-            footerEl.style.display = "flex";
-            footerEl.style.alignItems = "center";
-            footerEl.style.gap = "2px";
-            footerEl.style.whiteSpace = "nowrap";
-          }
-          templateContainer.appendChild(clone);
-        });
-        // Now adjust the font size on all footers
-        adjustFooterPosition();
-        // adjustFooterAppearance();
-        adjustFooterFontSize();
-     
-      })
-      .catch(error => console.error("Error fetching storeaddress.json:", error));
+
+function applyFooterColor() {
+  const c = document.getElementById("footerTextColor").value;
+
+  // 1) Text parts → selected color
+  document.querySelectorAll(".store-address, .separator, .store-mobile")
+    .forEach(el => {
+      el.style.color = c;
+      el.style.fontWeight = "800";
+    });
+
+  // 2) (Optional) if your wrapper needs a color too
+  document.querySelectorAll("#storeFooterName").forEach(el => el.style.color = c);
+
+  // 3) Contact circle (SVG & any span bg) → selected color
+  document.querySelectorAll(".contact-circle, #contactCircle").forEach(el => {
+    el.setAttribute("fill", c);
+    el.setAttribute("stroke", c);
   });
-</script>
-<script>
-function adjustFooterFontAndPosition() {
+  document.querySelectorAll(".contact-logo").forEach(el => {
+    el.style.backgroundColor = c;   // in case span has background
+  });
+
+  // 4) Phone glyph stays white
+  document.querySelectorAll(".contact-icon, #contactIcon").forEach(el => {
+    el.setAttribute("fill", "#fff");
+    el.setAttribute("stroke", "#fff");
+  });
+}
+
+
+function applyCombinedColor() {
+  const color = document.getElementById("combinedColor").value;
+  const storeName = document.getElementById("storeFooterName");
+  if(storeName) storeName.style.color = color;
+  // keep contact circle (logo background) fixed as black; do not change its fill here
+}
+
+
+
+function adjustFooterFontSize() {
   const footers = document.querySelectorAll("#storeFooterName");
   footers.forEach(footer => {
-    const textLength = footer.innerText.trim().length;
+    const addr = footer.querySelector(".store-address");
+    if (!addr) return;
 
-    // Adjust font size
-    if (textLength <= 88) {
-      footer.style.fontSize = "15px";   // large font for short
-    } else if (textLength <= 128) {
-      footer.style.fontSize = "11px";   // medium font
+    // Always keep in one line
+    addr.style.whiteSpace = "nowrap";
+    addr.style.display = "inline-block";
+    addr.style.overflow = "hidden";
+    addr.style.textOverflow = "ellipsis";
+
+    // Define font size range based on address length
+    const addressLength = addr.textContent.trim().length;
+    let fontSize;
+    
+    // Set initial size based on length
+    if (addressLength > 150) {
+      fontSize = 9;  // very long
+    } else if (addressLength > 120) {
+      fontSize = 10; // long
+    } else if (addressLength > 90) {
+      fontSize = 11; // medium-long
+    } else if (addressLength > 60) {
+      fontSize = 12; // medium
     } else {
-      footer.style.fontSize = "11px";  // small font for long
+      fontSize = 14; // short address
     }
 
-    // Shift upward if too long
-    if (textLength > 128) {
-      footer.style.bottom = "50px";     // shift upward
+    // Apply initial size and color
+    addr.style.fontSize = fontSize + "px";
+    addr.style.color = '#111'; // ensure dark color
+    addr.style.fontWeight = '800'; // ensure bold
+
+    // Calculate available space
+    const containerWidth = footer.parentElement.offsetWidth * 0.85; // use 85% of container
+    let siblingsWidth = 0;
+    Array.from(footer.children).forEach(ch => {
+      if (ch === addr) return;
+      siblingsWidth += ch.offsetWidth;
+    });
+
+    const paddingAllowance = 20; // increased padding for better spacing
+    const availableWidth = Math.max(
+      50,
+      footer.clientWidth - siblingsWidth - paddingAllowance
+    );
+
+    // Reduce font size until address fits in one line or reaches minFont
+    while (addr.scrollWidth > availableWidth && fontSize > minFont) {
+      fontSize--;
+      addr.style.fontSize = fontSize + "px";
+    }
+
+    // Safety: add ellipsis if text still slightly exceeds (edge case)
+    if (addr.scrollWidth > availableWidth) {
+      addr.style.textOverflow = "ellipsis";
     } else {
-      footer.style.bottom = "30px";     // default
+      addr.style.textOverflow = "clip";
+    }
+
+    // Adjust mobile size relative to address so it stays a bit smaller
+    try {
+      const mobileEl = footer.querySelector('.store-mobile');
+      if (mobileEl) {
+        // Make mobile match the store address size and weight (inherit appearance)
+        mobileEl.style.fontSize = fontSize + 'px';
+        mobileEl.style.fontWeight = '800';
+        mobileEl.style.color = '#111';
+        // keep it on one line
+        mobileEl.style.whiteSpace = 'nowrap';
+        mobileEl.style.overflow = 'hidden';
+        mobileEl.style.textOverflow = 'ellipsis';
+      }
+    } catch (e) {
+      console.warn('Could not adjust mobile font size dynamically', e);
     }
   });
 }
-</script>
-<script>
+
+
+
+
+// run once at load and on resize (you already called these elsewhere — keep them)
+window.addEventListener("load", () => {
+  adjustFooterFontSize();
+  // small timeout to allow images/fonts/backgrounds to settle
+  setTimeout(adjustFooterFontSize, 200);
+});
+window.addEventListener("resize", () => {
+  adjustFooterFontSize();
+});
+
 function adjustFooterPosition() {
   const footers = document.querySelectorAll("#storeFooterName");
   footers.forEach(footer => {
     const textLength = footer.textContent.trim().length;
-    // Move slightly upward for long text
-    footer.style.bottom = textLength > 128 ? "40px" : "30px";
+    // moved values slightly down compared to earlier defaults
+    footer.style.bottom = textLength > 128 ? "28px" : "34px";
+    // ensure footer stays centered horizontally
+    footer.style.left = '50%';
+    footer.style.transform = 'translateX(-50%)';
+    footer.style.textAlign = 'center';
+    // keep footer within template width
+    footer.style.maxWidth = '92%';
   });
 }
 
-window.addEventListener("load", adjustFooterPosition);
 
-const oldUpdateFooterInfo = window.updateFooterInfo || function() {};
-window.updateFooterInfo = function() {
-  oldUpdateFooterInfo();
+// ---------------- Template Upload ----------------
+document.getElementById("templateUpload").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    slide.innerHTML = `<img src="${ev.target.result}" alt="Custom Template"><div class="name">Custom Template</div>`;
+    slide.addEventListener("click", () => {
+      templateBox.style.width = "794px";
+      templateBox.style.height = "1123px";
+      templateBox.style.margin = "0 auto";
+      templateBox.style.display = "block";
+      templateBox.style.backgroundImage = `url(${ev.target.result})`;
+      templateBox.style.backgroundSize = "cover";
+      templateBox.style.backgroundPosition = "center";
+      templateBox.style.backgroundRepeat = "no-repeat";
+      Array.from(templateBox.children).forEach(child => {
+        if(child.id !== "storeFooter" && child.id !== "storeFooterName") child.remove();
+      });
+      if(!document.getElementById("storeFooterName")) {
+        const nameEl = document.createElement("p");
+        nameEl.id = "storeFooterName";
+        nameEl.textContent = "Default Store Name";
+        templateBox.appendChild(nameEl);
+      }
+    });
+    templateSlider.appendChild(slide);
+
+    const allBoxes = document.querySelectorAll(".template-box");
+    allBoxes.forEach(box => {
+      box.style.width = "794px";
+      box.style.height = "1123px";
+      box.style.margin = "0 auto";
+      box.style.display = "block";
+      box.style.backgroundImage = `url(${ev.target.result})`;
+      box.style.backgroundSize = "cover";
+      box.style.backgroundPosition = "center";
+      box.style.backgroundRepeat = "no-repeat";
+      Array.from(box.children).forEach(child => {
+        if(child.id !== "storeFooter" && child.id !== "storeFooterName") child.remove();
+      });
+      if(!box.querySelector("#storeFooterName")) {
+        const nameEl = document.createElement("p");
+        nameEl.id = "storeFooterName";
+        nameEl.textContent = "Default Store Name";
+        box.appendChild(nameEl);
+      }
+    });
+  };
+  reader.readAsDataURL(file);
+});
+
+// ---------------- Preloaded Templates ----------------
+const preloadedTemplates = ["template1.jpg","template2.jpg"];
+preloadedTemplates.forEach(src => {
+  const slide = document.createElement("img");
+  slide.src = src;
+  templateSlider.appendChild(slide);
+  slide.addEventListener("click", () => {
+    const boxes = document.querySelectorAll(".template-box");
+    boxes.forEach(box => {
+      box.style.width = "794px";
+      box.style.height = "1123px";
+      box.style.margin = "0 auto";
+      box.style.display = "block";
+      box.style.backgroundImage = `url(${src})`;
+      box.style.backgroundSize = "cover";
+      box.style.backgroundPosition = "center";
+      box.style.backgroundRepeat = "no-repeat";
+      Array.from(box.children).forEach(child => {
+        if(child.id !== "storeFooter" && child.id !== "storeFooterName") child.remove();
+      });
+    });
+  });
+});
+
+// ---------------- Clone Templates from EXCEL (State filter + footer only) ----------------
+let excelData = [];
+let groupedData = {};
+
+document.getElementById("storesExcel")?.addEventListener("change", async function (e) {
+  const file = e.target.files[0];
+  if (!file) return alert("Please upload an Excel file!");
+
+  try {
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: "array" });
+    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+    if (!rows.length) return alert("No data found in Excel!");
+
+    excelData = rows;
+    const keys = Object.keys(rows[0]).map(k => k.toLowerCase());
+    const stateKey = keys.find(k => k.includes("state")) || "state";
+
+    // Extract unique states for dropdown
+    const states = [...new Set(rows.map(r => r[stateKey] || "Unknown"))].sort();
+
+    const stateSelect = document.getElementById("stateFilter");
+    stateSelect.innerHTML = `<option value="">-- All States --</option>`;
+    states.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      stateSelect.appendChild(opt);
+    });
+
+    alert("✅ Excel loaded successfully! Now select a state to generate templates.");
+  } catch (err) {
+    console.error(err);
+    alert("❌ Error reading Excel file. Ensure it's a valid .xlsx or .csv file.");
+  }
+});
+
+document.getElementById("generateStateTemplates")?.addEventListener("click", function () {
+  if (!excelData.length) return alert("Please upload Excel file first!");
+
+  const stateSelect = document.getElementById("stateFilter");
+  const selectedState = stateSelect.value;
+  const container = document.getElementById("templatesContainer");
+  const original = document.getElementById("templateBox");
+  if (!original || !container) return alert("Template box or container missing!");
+  container.innerHTML = "";
+
+  const keys = Object.keys(excelData[0]).map(k => k.toLowerCase());
+  const stateKey = keys.find(k => k.includes("state")) || "state";
+  const addressKey = keys.find(k => k.includes("address")) || keys.find(k => k.includes("store"));
+  const mobileKey = keys.find(k => k.includes("mobile")) || keys.find(k => k.includes("phone")) || "mobile";
+
+  let filtered = excelData;
+  if (selectedState) filtered = excelData.filter(r => (r[stateKey] || "").toLowerCase() === selectedState.toLowerCase());
+
+  if (!filtered.length) return alert("No records found for selected state!");
+
+  const stateHeader = document.createElement("h3");
+  stateHeader.textContent = selectedState || "All States";
+  stateHeader.style.marginTop = "30px";
+  container.appendChild(stateHeader);
+
+  const wrapper = document.createElement("div");
+  wrapper.style.display = "flex";
+  wrapper.style.flexWrap = "wrap";
+  wrapper.style.gap = "10px";
+  container.appendChild(wrapper);
+
+  filtered.forEach(store => {
+    const clone = original.cloneNode(true);
+    const footerEl = clone.querySelector("#storeFooterName");
+    if (!footerEl) return;
+
+    const storeAddress = store[addressKey] || "";
+    const storeMobile = store[mobileKey] || "";
+
+    footerEl.innerHTML = `
+      <span class="store-address">${storeAddress}</span>
+      ${storeMobile
+        ? `<span class="separator">|</span>
+           <span class="contact-logo">
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12">
+               <circle class="contact-circle" cx="12" cy="12" r="12" fill="#000"></circle>
+               <path class="contact-icon" d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.48 2.53.73 3.88.73a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.25 2.67.73 3.88.12.28.07.61-.21 1.11l-2.2 2.2z" fill="#ffffff"/>
+             </svg>
+           </span>
+           <span class="store-mobile">${storeMobile}</span>`
+        : ""}
+    `;
+
+    footerEl.style.display = "flex";
+    footerEl.style.alignItems = "center";
+    footerEl.style.gap = "4px";
+    footerEl.style.whiteSpace = "nowrap";
+
+    wrapper.appendChild(clone);
+  });
+
+  if (typeof applyColors === "function") applyColors();
+  adjustFooterFontSize();
   adjustFooterPosition();
-};
-</script>
-// ✅ A4 download functionality for a particular template
-<script>
-  // ✅ Download each template as a separate A4 PDF file
+
+  alert(`✅ ${filtered.length} templates generated for ${selectedState || "all states"}!`);
+});
+
+// ---------------- Download Each Template as A4 PDF ----------------
+// async function downloadEachTemplateA4() {
+//   const templates = document.querySelectorAll(".template-box");
+//   if(!templates.length) { alert("No templates found!"); return; }
+
+//   for(let i=0; i<templates.length; i++) {
+//     const canvas = await html2canvas(templates[i], { scale: 2 });
+//     const imgData = canvas.toDataURL("image/png");
+//     const pdf = new jspdf.jsPDF("p","mm","a4");
+//     const pdfWidth = 210, pdfHeight = 297;
+//     const imgWidth = pdfWidth;
+//     const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+//     const yOffset = imgHeight < pdfHeight ? (pdfHeight - imgHeight)/2 : 0;
+//     pdf.addImage(imgData,"PNG",0,yOffset,imgWidth,imgHeight);
+//     pdf.save(`template_${i+1}.pdf`);
+//     await new Promise(r => setTimeout(r,400));
+//   }
+//   alert("✅ All templates downloaded successfully!");
+// }
+// recommended scale for crisp output (2 or 3). Use 3 for higher quality but larger files.
+const EXPORT_SCALE = 2;
+
+/* Replace your downloadPDF() with this.
+   Downloads the current #templateBox as a single A4 PDF. */
+async function downloadPDF() {
+  const box = document.getElementById("templateBox");
+  if (!box) return alert("Template box not found!");
+
+  // render at higher scale for quality
+  const canvas = await html2canvas(box, {
+    scale: EXPORT_SCALE,
+    useCORS: true,
+    allowTaint: false,
+    backgroundColor: null
+  });
+
+  const imgData = canvas.toDataURL("image/png");
+
+  // create A4 PDF in points (jsPDF default units 'pt' or use mm below)
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("p", "mm", "a4"); // portrait A4
+
+  const pdfWidth = pdf.internal.pageSize.getWidth();   // 210mm
+  const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
+
+  // compute image height to maintain aspect ratio
+  const imgWidthMM = pdfWidth;
+  const imgHeightMM = (canvas.height * imgWidthMM) / canvas.width;
+
+  // center vertically if shorter than full page
+  const yOffset = imgHeightMM < pdfHeight ? (pdfHeight - imgHeightMM) / 2 : 0;
+
+  pdf.addImage(imgData, "PNG", 0, yOffset, imgWidthMM, imgHeightMM);
+  pdf.save("template_A4.pdf");
+}
+
+/* Replace your downloadEachTemplateA4() with this.
+   Exports all .template-box elements as separate A4 PDFs. */
 async function downloadEachTemplateA4() {
-  // Select all templates, including the original one
+  const templates = document.querySelectorAll(".template-box");
+  if (!templates.length) { alert("No templates found!"); return; }
+
+  const { jsPDF } = window.jspdf;
+  for (let i = 0; i < templates.length; i++) {
+    const box = templates[i];
+
+    // render box at desired scale
+    const canvas = await html2canvas(box, {
+      scale: EXPORT_SCALE,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: null
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+
+    const imgWidthMM = pdfWidth;
+    const imgHeightMM = (canvas.height * imgWidthMM) / canvas.width;
+    const yOffset = imgHeightMM < pdfHeight ? (pdfHeight - imgHeightMM) / 2 : 0;
+
+    pdf.addImage(imgData, "PNG", 0, yOffset, imgWidthMM, imgHeightMM);
+    pdf.save(`template_${i+1}.pdf`);
+
+    // small delay to avoid browser freezing on many files
+    await new Promise(r => setTimeout(r, 300));
+  }
+  alert("✅ All templates downloaded successfully!");
+}
+
+/* Optional: download a PNG sized to A4 pixels (useful for print workflows).
+   This creates a PNG with the template rendered at a pixel size approximating A4 at 96dpi.
+   You can increase EXPORT_DPI for higher-resolution PNG (e.g., 300 DPI). */
+async function downloadA4PNG() {
+  const box = document.getElementById("templateBox");
+  if (!box) return alert("Template box not found!");
+
+  // Decide target pixel size: A4 at 96 DPI -> 794 x 1123 px (you already use this)
+  // For higher DPI (print), scale up (e.g., 300 DPI gives 2480 x 3508 px)
+  const EXPORT_DPI = 150; // change to 300 for print-ready high-res PNG (larger file)
+  const mmToIn = 1 / 25.4;
+  const a4Wmm = 210, a4Hmm = 297;
+  const wPx = Math.round(a4Wmm * mmToIn * EXPORT_DPI);
+  const hPx = Math.round(a4Hmm * mmToIn * EXPORT_DPI);
+
+  const canvas = await html2canvas(box, {
+    width: box.clientWidth,
+    height: box.clientHeight,
+    scale: Math.max(1, Math.round((EXPORT_DPI / 96) * EXPORT_SCALE)), // scale relative to browser DPI
+    useCORS: true,
+    allowTaint: false,
+    backgroundColor: null
+  });
+
+  // Optionally resize canvas to exact target px dimensions (if aspect ratio differs)
+  // create an offscreen canvas and draw scaled image
+  const off = document.createElement("canvas");
+  off.width = wPx;
+  off.height = hPx;
+  const ctx = off.getContext("2d");
+  ctx.fillStyle = "#ffffff"; // white background for PNG if needed
+  ctx.fillRect(0, 0, wPx, hPx);
+
+  // draw the captured canvas centered on the A4 canvas
+  const scale = Math.min(wPx / canvas.width, hPx / canvas.height);
+  const drawW = canvas.width * scale;
+  const drawH = canvas.height * scale;
+  const dx = (wPx - drawW) / 2;
+  const dy = (hPx - drawH) / 2;
+  ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height, dx, dy, drawW, drawH);
+
+  const link = document.createElement("a");
+  link.download = "template_A4.png";
+  link.href = off.toDataURL("image/png");
+  link.click();
+}
+</script>
+// ✅ Download ALL templates in proper A4 size, one per file
+<script>
+async function downloadAllTemplatesA4() {
   const templates = document.querySelectorAll(".template-box");
   if (!templates.length) {
-    alert("No templates found!");
+    alert("⚠️ No templates found!");
     return;
   }
 
+  const { jsPDF } = window.jspdf;
+  const EXPORT_SCALE = 2; // increase for sharper images (3 = very high quality)
+
+  alert(`📄 Starting download of ${templates.length} templates...`);
+
   for (let i = 0; i < templates.length; i++) {
-    const element = templates[i];
+    const box = templates[i];
+    const storeName =
+      box.querySelector(".store-address")?.textContent?.trim() ||
+      `template_${i + 1}`;
 
-    // Use html2canvas to capture the template
-    const canvas = await html2canvas(element, { scale: 2 });
+    // Capture high-quality snapshot
+    const canvas = await html2canvas(box, {
+      scale: EXPORT_SCALE,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: "#ffffff",
+    });
+
     const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "mm", "a4");
 
-    // Create an A4 PDF
-    const pdf = new jspdf.jsPDF("p", "mm", "a4");
-    const pdfWidth = 210;  // A4 width in mm
-    const pdfHeight = 297; // A4 height in mm
+    // Maintain A4 proportions
+    const pdfWidth = pdf.internal.pageSize.getWidth(); // 210mm
+    const pdfHeight = pdf.internal.pageSize.getHeight(); // 297mm
     const imgWidth = pdfWidth;
-    const imgHeight = (canvas.height * pdfWidth) / canvas.width;
-
-    // Center vertically if image shorter than A4
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
     const yOffset = imgHeight < pdfHeight ? (pdfHeight - imgHeight) / 2 : 0;
 
     pdf.addImage(imgData, "PNG", 0, yOffset, imgWidth, imgHeight);
-    pdf.save(`template_${i + 1}.pdf`);
 
-    // Add slight delay between downloads
-    await new Promise(resolve => setTimeout(resolve, 400));
+    // Save PDF file
+    pdf.save(
+      `${storeName.replace(/[^a-z0-9]/gi, "_").toLowerCase()}_A4.pdf`
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 300)); // small delay
   }
 
-  alert("✅ All templates downloaded successfully!");
+  alert("✅ All templates downloaded successfully in A4 size!");
 }
-</script>
 </script>
 </body>
 </html>
-
