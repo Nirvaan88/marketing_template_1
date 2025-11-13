@@ -1,0 +1,42 @@
+{
+  "en": {
+    "storeAddress": "Store Address",
+    "storeName": "Store Name",
+    "phone": "Phone"
+  },
+  "hi": {
+    "storeAddress": "स्टोर का पता",
+    "storeName": "स्टोर का नाम",
+    "phone": "फोन"
+  },
+  "gu": {
+    "storeAddress": "સ્ટોરનું સરનામું",
+    "storeName": "સ્ટોરનું નામ",
+    "phone": "ફોન"
+  },
+  "mr": {
+    "storeAddress": "दुकानाचा पत्ता",
+    "storeName": "दुकानाचे नाव",
+    "phone": "फोन"
+  },
+  "ta": {
+    "storeAddress": "கடை முகவரி",
+    "storeName": "கடையின் பெயர்",
+    "phone": "தொலைபேசி"
+  },
+  "te": {
+    "storeAddress": "దుకాణం చిరునామా",
+    "storeName": "దుకాణం పేరు",
+    "phone": "ఫోన్"
+  },
+  "bn": {
+    "storeAddress": "স্টোরের ঠিকানা",
+    "storeName": "স্টোরের নাম",
+    "phone": "ফোন"
+  },
+  "kn": {
+    "storeAddress": "ಅಂಗಡಿಯ ವಿಳಾಸ",
+    "storeName": "ಅಂಗಡಿಯ ಹೆಸರು",
+    "phone": "ಫೋನ್"
+  }
+}
