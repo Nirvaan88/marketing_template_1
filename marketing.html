@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Marketing Template Editor</title>
+  <style>
+    @font-face { font-family: "NotoSans"; src: url("fonts/NotoSans-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansDeva"; src: url("fonts/NotoSansDevanagari-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansGuj"; src: url("fonts/NotoSansGujarati-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansTamil"; src: url("fonts/NotoSansTamil-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansBeng"; src: url("fonts/NotoSansBengali-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansKannada"; src: url("fonts/NotoSansKannada-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "NotoSansTelugu"; src: url("fonts/NotoSansTelugu-Regular.ttf") format("truetype"); }
+
+    .lang-en { font-family: "NotoSans", Arial, sans-serif; }
+    .lang-hi { font-family: "NotoSansDeva", "NotoSans", sans-serif; }
+    .lang-mr { font-family: "NotoSansDeva", "NotoSans", sans-serif; }
+    .lang-gu { font-family: "NotoSansGuj", "NotoSans", sans-serif; }
+    .lang-ta { font-family: "NotoSansTamil", "NotoSans", sans-serif; }
+    .lang-bn { font-family: "NotoSansBeng", "NotoSans", sans-serif; }
+    .lang-kn { font-family: "NotoSansKannada", "NotoSans", sans-serif; }
+    .lang-te { font-family: "NotoSansTelugu", "NotoSans", sans-serif; }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { margin: 20px; }
+    .controls {
+      width: 100%;
+      max-width: 1200px;
+      margin-bottom: 25px;
+      background: #fff;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .template-box {
+      width: 794px;
+      height: 1123px;
+      border: 2px dashed #aaa;
+      background-color: transparent;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      margin: 0 auto;
+    }
+    .draggable { position: absolute; cursor: move; }
+
+    .thumbnail-slider { display: flex; gap: 10px; overflow-x: auto; margin-top: 10px; padding-bottom: 30px; }
+    .thumbnail-slider img { width: 100px; height: 100px; object-fit: cover; border: 2px solid transparent; cursor: pointer; }
+    .thumbnail-slider img:hover { border-color: #007bff; } 
+
+    .store-address {
+      display: inline !important;
+      color: #1a1a1a;
+      margin: 0 !important;
+      font-weight: 900;
+      font-size: inherit;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      -webkit-text-stroke: 0.2px #000;
+      text-shadow: 0.3px 0.3px 0 #000, -0.3px -0.3px 0 #000;
+      max-width: none !important;
+      padding: 0 !important;
+      position: static !important;
+      vertical-align: baseline !important;
+    }
+
+    .separator {
+      display: inline !important;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1 !important;
+      color: #1a1a1a;
+      margin: 0 2px !important;
+      -webkit-text-stroke: 0.2px #000;
+      text-shadow: 0.3px 0.3px 0 #000, -0.3px -0.3px 0 #000;
+      vertical-align: baseline !important;
+    }
+
+    .contact-icon { 
+      display: inline-flex !important;
+      width: 1.3em;
+      height: 1.3em;
+      vertical-align: middle !important;
+      line-height: 1 !important;
+      margin: 0 4px 0 2px !important;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .contact-icon img { 
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%);
+    }
+
+    .store-mobile {
+      display: inline !important;
+      color: #000000;
+      font-weight: 900;
+      font-size: inherit;
+      line-height: 1 !important;
+      margin: 0 !important;
+      -webkit-text-stroke: 0.5px #000;
+      text-shadow: 0.5px 0.5px 0 #000, -0.5px -0.5px 0 #000;
+      vertical-align: baseline !important;
+      white-space: nowrap !important;
+    } 
+
+  /* ---------- FOOTER: single centered line with inline-flex and auto-fit ---------- */
+#storeFooterName,
+#storeFooterNameFinal {
+  position: absolute;
+  bottom: 88px !important;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #000;
+  font-size: 18px;
+  white-space: nowrap !important;
+  display: inline-flex !important;       /* keeps everything centered, in a row */
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;          /* NEVER wrap */
+  align-items: center !important;        /* vertical alignment */
+  justify-content: center !important;
+  gap: 8px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  max-width: 92%;
+  pointer-events: none;
+  line-height: 1 !important;
+}
+
+.store-address {
+  display: inline !important;
+  color: #000000 !important;
+  font-family: 'Arial', 'Helvetica', sans-serif !important;
+  font-weight: 900;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  -webkit-text-stroke: 0.5px #000;
+  text-shadow: 0.5px 0.5px 0 #000, -0.5px -0.5px 0 #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* force all footers a bit more left — quick override */
+#storeFooterName,
+#storeFooterNameFinal {
+  position: absolute;
+  bottom: 55px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important; /* Perfect horizontal centering */
+  /* keep other layout properties (repeat if needed) */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  width: max-content;
+  max-width: 92%;
+  gap: 4px !important;
+  letter-spacing: 0px !important;
+  font-size: 18px !important;
+  color: #000 !important;
+  font-weight: 900 !important;
+}
+/* Address styling */
+#storeFooterName .store-address,
+#storeFooterNameFinal .store-address {
+    display: inline !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+    line-height: 1 !important;
+    text-align: center !important;
+}
+
+/* Remove left shift for long addresses - keep everything centered */
+#storeFooterName.long,
+#storeFooterNameFinal.long {
+    transform: translateX(-50%) !important; /* Keep centered even when long */
+}
+
+/* Separator (pipe) — keep fixed size and inline */
+.separator {
+  display: inline !important;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1 !important;
+  color: #000000;
+  margin: 0 -2px 0 0 !important;
+  padding: 0 !important;
+  -webkit-text-stroke: 0px;
+  text-shadow: none;
+  flex: 0 0 auto;         /* do not shrink */
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  transform: scaleY(1.5) !important;
+}
+
+/* Contact icon — keep small and inline, never wrap */
+.contact-icon {
+  display: inline-flex !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 3px 0 4px !important;
+  vertical-align: middle !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.contact-icon img {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: brightness(0) saturate(100%) !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+
+/* Mobile number */
+.store-mobile {
+  display: inline !important;
+  color: #000000;
+  font-family: 'Arial', 'Helvetica', sans-serif !important;
+  font-weight: 900;
+  font-size: inherit;
+  line-height: 1 !important;
+  margin: 0 0 0 -2px !important;
+  -webkit-text-stroke: 0.5px #000;
+  text-shadow: 0.5px 0.5px 0 #000, -0.5px -0.5px 0 #000;
+  flex: 0 0 auto;         /* keep phone visible */
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  letter-spacing: -0.5px !important;
+}
+
+/* Ensure address is always fully visible (white pill, can wrap) */
+
+/* ---------- FOOTER: force single-line, centered, auto-fit ---------- */
+
+.badge-debug { position:absolute; top:6px; right:6px; background:#111; color:#fff; padding:3px 6px; border-radius:3px; font-size:11px; z-index:2000; }
+  
+  /* Perfect centered footer – same as reference image */
+
+</style>
+
+  <!-- libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<h1>Marketing Template Editor</h1>
+
+<div class="controls">
+  <div>
+    <label>Upload Background Image:</label>
+    <input type="file" id="bgUpload" accept="image/*">
+  </div>
+
+  <div>
+    <label>Choose Background Color:</label>
+    <input type="color" id="bgColor">
+    <button onclick="applyColor()">Apply Color</button>
+  </div>
+
+  <div>
+    <label>Upload Logo:</label>
+    <input type="file" id="logoUpload" accept="image/*">
+  </div>
+
+  <div>
+    <label>Combined Color:</label>
+    <input type="color" id="combinedColor" value="#000000">
+    <button type="button" onclick="applyCombinedColor()">Apply Combined Color</button>
+  </div>
+
+  <div style="margin-top:8px;">
+    <label for="stateFilter">Select State:</label>
+    <select id="stateFilter">
+      <option value="">-- All States --</option>
+      <option value="Maharashtra">Maharashtra</option>
+      <option value="Tamil Nadu">Tamil Nadu</option>
+      <option value="Gujarat">Gujarat</option>
+      <option value="Karnataka">Karnataka</option>
+      <option value="Telangana">Telangana</option>
+      <option value="West Bengal">West Bengal</option>
+      <option value="Andhra Pradesh">Andhra Pradesh</option>
+      <option value="Rajasthan">Rajasthan</option>
+      <option value="Uttar Pradesh">Uttar Pradesh</option>
+      <option value="Madhya Pradesh">Madhya Pradesh</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Punjab">Punjab</option>
+      <option value="Haryana">Haryana</option>
+      <option value="Bihar">Bihar</option>
+      <option value="Odisha">Odisha</option>
+      <option value="Kerala">Kerala</option>
+      <option value="Assam">Assam</option>
+      <option value="Jharkhand">Jharkhand</option>
+      <option value="Chhattisgarh">Chhattisgarh</option>
+      <option value="Uttarakhand">Uttarakhand</option>
+      <option value="Goa">Goa</option>
+      <option value="Himachal Pradesh">Himachal Pradesh</option>
+      <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+      <option value="Puducherry">Puducherry</option>
+      <option value="Chandigarh">Chandigarh</option>
+    </select>
+
+    <label style="margin-left:10px;">Select Language:</label>
+    <select id="languageSelect">
+      <option value="en" selected>English</option>
+      <option value="hi">Hindi</option>
+      <option value="gu">Gujarati</option>
+      <option value="mr">Marathi</option>
+      <option value="ta">Tamil</option>
+      <option value="te">Telugu</option>
+      <option value="bn">Bengali</option>
+      <option value="kn">Kannada</option>
+    </select>
+
+    <span id="langColumnStatus" style="margin-left:10px; font-size:11px; color:#999;"></span>
+
+    <button id="generateStateTemplates" style="margin-left:10px;">Generate Templates</button>
+    <button onclick="clearAllTemplates()" style="margin-left:10px; background:#dc3545; color:white;">🗑️ Clear Templates</button>
+  </div>
+
+  <div style="margin-top:10px;"> 
+    <label>Upload Stores Excel (.xlsx/.xls/.csv):</label>
+    <input type="file" id="storesExcel" accept=".xlsx,.xls,.csv">
+    <small style="display:block; color:#666;">🧪 Or click "Test" to add dummy translations without backend (for testing)</small>
+  </div>
+
+  <div style="margin-top:8px;">
+    <label>Footer Text & Logo Color:</label>
+    <input type="color" id="footerTextColor" value="#9A6C0C">
+    <button type="button" onclick="applyFooterColor()">Apply Footer Color</button>
+  </div>
+
+  <div style="margin-top:8px;">
+    <label>Contact Logo Color:</label>
+    <input type="color" id="contactLogoColor" value="#000000">
+    <label style="margin-left:8px;">Store Name Color:</label>
+    <input type="color" id="storeNameColor" value="#000000">
+    <button type="button" onclick="applyColors()">Apply Colors</button>
+
+
+  </div>
+
+  <div style="margin-top:8px;">
+    <label>Add Footer Text:</label>
+    <input type="text" id="footerName" placeholder="Store Name">
+    <label style="margin-left:8px;">WhatsApp Number:</label>
+    <input type="text" id="footerWhatsApp" placeholder="WhatsApp Number">
+    <button type="button" onclick="updateFooterInfo()">Update Footer Text & WhatsApp</button>
+  </div>
+
+  <div style="margin-top:8px;">
+  <button onclick="downloadAllPerfectA4()" style="background:#555; color:white; font-weight:bold;">🖨 Download Perfect A4 PDF</button>
+  </div>
+
+  <div style="margin-top:10px; background:#fff; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+    <label>Upload Custom Template:</label>
+    <input type="file" id="templateUpload" accept="image/*">
+  </div>
+</div>
+
+<!-- single main editable template -->
+<div id="templateBox" class="template-box lang-en">
+  <div id="storeFooterName">Default Store Name</div>
+  <div id="storeFooter"></div>
+</div>
+
+<div id="templatesContainer" style="margin-top:20px; width:100%; max-width:1200px;"></div>
+
+<h2 style="width:100%; max-width:1200px; margin-left: calc(50% - 600px);">Templates</h2>
+<div class="thumbnail-slider" id="templateSlider" style="width:100%; max-width:1200px;"></div>
+
+<h2 style="width:100%; max-width:1200px; margin-left: calc(50% - 600px);">Products</h2>
+<div class="thumbnail-slider" id="productSlider" style="width:100%; max-width:1200px;"></div>
+
+<h2 style="width:100%; max-width:1200px; margin-left: calc(50% - 600px);">Banners</h2>
+<div class="thumbnail-slider" id="bannerSlider" style="width:100%; max-width:1200px;"></div>
+
+<script>
+/* ---------- Shared variables ---------- */
+const templateBox = document.getElementById("templateBox");
+const templateSlider = document.getElementById("templateSlider");
+let excelData = [];              // legacy single-sheet path
+let excelDataBySheet = {};       // multi-sheet path
+let currentSheetName = "";
+let TEMPLATE_BG_DATA_URL = null; 
+
+/* ---------- Small helpers ---------- */
+function escapeHtml(unsafe) {
+  return String(unsafe || "").replace(/[&<>"'`]/g, function (m) {
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[m]);
+  });
+}
+const FONT_CLASS_MAP = { en:"lang-en", hi:"lang-hi", mr:"lang-mr", gu:"lang-gu", ta:"lang-ta", bn:"lang-bn", kn:"lang-kn", te:"lang-te" };
+const LANG_FONT_MAP = {
+  en: "NotoSans",
+  hi: "NotoSansDeva",
+  mr: "NotoSansDeva",
+  gu: "NotoSansGuj",
+  ta: "NotoSansTamil",
+  bn: "NotoSansBeng",
+  kn: "NotoSansKannada",
+  te: "NotoSansTelugu"
+};
+const EXPORT_SCALE = 4;
+
+/* ---------- Utility UI functions ---------- */
+function makeDraggable(el) {
+  el.onmousedown = function(e) {
+    e.preventDefault();
+    let rect = el.getBoundingClientRect();
+    let shiftX = e.clientX - rect.left;
+    let shiftY = e.clientY - rect.top;
+    function moveAt(pageX, pageY) {
+      el.style.left = (pageX - shiftX - templateBox.getBoundingClientRect().left) + "px";
+      el.style.top  = (pageY - shiftY - templateBox.getBoundingClientRect().top) + "px";
+    }
+    function onMouseMove(e) { moveAt(e.pageX, e.pageY); }
+    document.addEventListener("mousemove", onMouseMove);
+    document.onmouseup = function() {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.onmouseup = null;
+    };
+  };
+  el.ondragstart = () => false;
+}
+
+document.getElementById("bgUpload").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { templateBox.style.backgroundImage = `url(${ev.target.result})`; };
+  reader.readAsDataURL(file);
+});
+function applyColor(){
+  const color = document.getElementById("bgColor").value;
+  templateBox.style.backgroundImage = "";
+  templateBox.style.backgroundColor = color;
+}
+
+document.getElementById("logoUpload").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const logo = document.createElement("img");
+    logo.src = ev.target.result;
+    logo.className = "draggable";
+    logo.style.width = "150px";
+    logo.style.height = "auto";
+    logo.style.top = "20px";
+    logo.style.left = "20px";
+    templateBox.appendChild(logo);
+    makeDraggable(logo);
+  };
+  reader.readAsDataURL(file);
+});
+
+function applyCombinedColor(){
+  const color = document.getElementById("combinedColor").value;
+  const storeName = document.getElementById("storeFooterName");
+  if(storeName) storeName.style.color = color;
+}
+
+/* ---------- Contact SVG inlining helper ---------- */
+
+// Embedded base64 SVG for contact icon
+const CONTACT_ICON_BASE64 = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4PSIwcHgiIHk9IjBweCIgd2lkdGg9IjEwMCUiIHZpZXdCb3g9IjAgMCA4MjAgODYxIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA4MjAgODYxIiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxwYXRoIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjEuMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9IiBNNDI1LjAwMDAwMCw4NjIuMDAwMDAwICAgQzI4My4zMzMzNzQsODYyLjAwMDAwMCAxNDIuMTY2NzQ4LDg2Mi4wMDAwMDAgMS4wMDAwOTUsODYyLjAwMDAwMCAgIEMxLjAwMDA2Myw1NzUuMDAwMTIyIDEuMDAwMDYzLDI4OC4wMDAyNDQgMS4wMDAwMzIsMS4wMDAyODcgICBDMjc0LjMzMzEzMCwxLjAwMDE5MSA1NDcuNjY2MjYwLDEuMDAwMTkxIDgyMC45OTk1MTIsMS4wMDAwOTYgICBDODIwLjk5OTY5NSwyODcuOTk5NzI1IDgyMC45OTk2OTUsNTc0Ljk5OTQ1MSA4MjAuOTk5ODc4LDg2MS45OTk1NzMgICBDNjg5LjE2NjY4Nyw4NjIuMDAwMDAwIDU1Ny4zMzMzMTMsODYyLjAwMDAwMCA0MjUuMDAwMDAwLDg2Mi4wMDAwMDAgIE00NTQuMDI5MDUzLDgzOS42NDE0NzkgICBDNDczLjAwMTAzOCw4MzYuMTIzNjU3IDQ5Mi4yMjc2NjEsODMzLjYxOTY5MCA1MTAuOTA0OTM4LDgyOC45Mjg0NjcgICBDNjY3LjgwMDUzNyw3ODkuNTIxMDU3IDc4Ni43OTUyMjcsNjU2LjA4NTI2NiA4MDcuODU2Njg5LDQ5NS4yNzAyNjQgICBDODE2LjUxOTcxNCw0MjkuMTIzMTk5IDgwOS40MTA5NTAsMzY0LjQxOTQ5NSA3ODYuMDI2MzY3LDMwMS41NzYyNjMgICBDNzIxLjA3NDI4MCwxMjcuMDI1MzA3IDU0Mi40NjA4NzYsMTguOTI0MTkyIDM1NC4xOTg0ODYsNDYuMDAyNTIyICAgQzI3My4wMzAwMjksNTcuNjc3MjEyIDIwMS4wMDI4MjMsOTAuMjE4NzE5IDE0MS4yNzQzMjMsMTQ2LjczNzI0NCAgIEMzMS4wMTg1NjIsMjUxLjA2NzU4MSAtOS44NzA2MjksMzc5LjA5NzcxNyAyMC4zNTAxODUsNTI3LjM4MjY5MCAgIEM1My44NjkyOTcsNjkxLjg1MTQ0MCAxOTIuODY3MTU3LDgxNy41MTQzNDMgMzU5Ljc3MTk0Miw4MzguODYzMjIwICAgQzM5MC44MDM4MDIsODQyLjgzMjUyMCA0MjEuOTczOTk5LDg0MS41NTc5MjIgNDU0LjAyOTA1Myw4MzkuNjQxNDc5ICB6Ii8+DQo8cGF0aCBmaWxsPSIjMDAwMDAwIiBvcGFjaXR5PSIxLjAwMDAwMCIgc3Ryb2tlPSJub25lIiBkPSIgTTQ1My41NjczNTIsODM5LjY3NzEyNCAgIEM0MjEuOTczOTk5LDg0MS41NTc5MjIgMzkwLjgwMzgwMiw4NDIuODMyNTIwIDM1OS43NzE5NDIsODM4Ljg2MzIyMCAgIEMxOTIuODY3MTU3LDgxNy41MTQzNDMgNTMuODY5Mjk3LDY5MS44NTE0NDAgMjAuMzUwMTg1LDUyNy4zODI2OTAgICBDLTkuODcwNjI5LDM3OS4wOTc3MTcgMzEuMDE4NTYyLDI1MS4wNjc1ODEgMTQxLjI3NDMyMywxNDYuNzM3MjQ0ICAgQzIwMS4wMDI4MjMsOTAuMjE4NzE5IDI3My4wMzAwMjksNTcuNjc3MjEyIDM1NC4xOTg0ODYsNDYuMDAyNTIyICAgQzU0Mi40NjA4NzYsMTguOTI0MTkyIDcyMS4wNzQyODAsMTI3LjAyNTMwNyA3ODYuMDI2MzY3LDMwMS41NzYyNjMgICBDODA5LjQxMDk1MCwzNjQuNDE5NDk1IDgxNi41MTk3MTQsNDI5LjEyMzE5OSA4MDcuODU2Njg5LDQ5NS4yNzAyNjQgICBDNzg2Ljc5NTIyNyw2NTYuMDg1MjY2IDY2Ny44MDA1MzcsNzg5LjUyMTA1NyA1MTAuOTA0OTM4LDgyOC45Mjg0NjcgICBDNDkyLjIyNzY2MSw4MzMuNjE5NjkwIDQ3My4wMDEwMzgsODM2LjEyMzY1NyA0NTMuNTY3MzUyLDgzOS42NzcxMjQgIE0zOTEuODYyMDkxLDU0NC42MzQ1MjEgICBDMzU1LjI2ODI4MCw1MDMuNDI1MTEwIDMyNi45MjgxOTIsNDU2LjkzNTM2NCAzMDQuMjY1NTY0LDQwNi44OTU0NDcgICBDMjk4LjUwMzYzMiwzOTQuMTcyOTQzIDI5My40Nzc5NjYsMzgxLjA2Njg5NSAyOTMuMzA5OTA2LDM2Ni42OTU4NjIgICBDMjkzLjIxNTI0MCwzNTguNTk3MjYwIDI5Ni4wNTE1NDQsMzUxLjkxOTU4NiAzMDIuNjY0MDAxLDM0Ny4yOTE3MTggICBDMzA4LjEwMzE0OSwzNDMuNDg1MDE2IDMxMy44MDIxNTUsMzM5Ljk4ODQ2NCAzMTkuNjQyNjA5LDMzNi44Mjg3OTYgICBDMzMyLjU2MDgyMiwzMjkuODQwMTQ5IDM0NS4xMTIwMzAsMzIyLjUxMzU4MCAzNTUuOTIwMTA1LDMxMi4yNjgwNjYgICBDMzYwLjk2NDIwMywzMDcuNDg2NTQyIDM2Mi44Mjc2MDYsMzAzLjEwNzU0NCAzNjIuMzI4Nzk2LDI5Ni4wMTI3ODcgICBDMzYwLjI5MDI4MywyNjcuMDE3OTE0IDM1MC45Njk4MTgsMjQwLjYzNTcxMiAzMzQuOTM0NjAxLDIxNi42OTM0MjAgICBDMzMwLjY5MDc2NSwyMTAuMzU2OTE4IDMyNC44OTEwODMsMjA0LjQzMDcyNSAzMTguNTI2NTgxLDIwMC4yNzU0OTcgICBDMzA0LjU2NDIwOSwxOTEuMTU5ODk3IDI4Ny42MzkyMjEsMTkyLjY5MTA0MCAyNzMuNTY3ODcxLDIwNC42MzI0NjIgICBDMjYzLjk4OTY4NSwyMTIuNzYwODY0IDI1NS4yMTgxNTUsMjIyLjExMDgyNSAyNDcuMzUzNjIyLDIzMS45Mjk5MzIgICBDMjMxLjk5ODg3MSwyNTEuMTAwNzU0IDIyMS4yOTY5NTEsMjcyLjUxMDI1NCAyMTkuOTcyMjI5LDI5Ny43MDk1NjQgICBDMjE4LjIyNTA1MiwzMzAuOTQ1MDY4IDIyMS43OTM5MTUsMzYzLjU5Njk4NSAyMzAuOTA2OTgyLDM5NS41Nzc1NzYgICBDMjQ2Ljg3NDg5Myw0NTEuNjEzODYxIDI3My4yNTY2MjIsNTAyLjU3Nzg1MCAzMDcuMzQ5MTgyLDU0OS41OTEzMDkgICBDMzM4LjIyMjQ3Myw1OTIuMTY1NDY2IDM3NC40NDI1OTYsNjI5LjM4NzIwNyA0MTkuMzIyMTQ0LDY1Ny40NDUxOTAgICBDNDQ1LjI1MjA3NSw2NzMuNjU2MTI4IDQ3Mi41Njk2MTEsNjg2LjI1MDczMiA1MDMuNzU0MDU5LDY4OC41MjY3MzMgICBDNTM4LjAyNjYxMSw2OTEuMDI4MDc2IDU2Ni45MTgyNzQsNjc5LjI3NTQ1MiA1OTEuMTY3NjAzLDY1NS43MTY3OTcgICBDNjA0Ljg2OTYyOSw2NDIuNDA1MDkwIDYwNi41MzUyNzgsNjI4LjkwOTYwNyA1OTYuNzg5Nzk1LDYxMy4zNjE1NzIgICBDNTg1LjIxNDQ3OCw1OTQuODk0MDQzIDU3MS4wMDU2MTUsNTc4LjU4NjMwNCA1NTMuNzYzMzY3LDU2NS4xMDYyNjIgICBDNTMzLjgxMjI1Niw1NDkuNTA4MzYyIDUxMi41NTM0MDYsNTQ3LjcyOTE4NyA0OTEuMTAzMDg4LDU2MS4xNjQzMDcgICBDNDc5LjE2NzYwMyw1NjguNjM5OTU0IDQ2OC4zMjUyNTYsNTc3Ljg4MDI0OSA0NTcuMTEzMzEyLDU4Ni40ODU1OTYgICBDNDQ3LjQwMjAzOSw1OTMuOTM5MjA5IDQ0Ni45MTAxODcsNTk0LjY5OTg5MCA0MzcuNTczMjQyLDU4Ni42NjQ0OTAgICBDNDIyLjA3MDg2Miw1NzMuMzIzMTIwIDQwNy4zODE1MzEsNTU5LjAzNjk4NyAzOTEuODYyMDkxLDU0NC42MzQ1MjEgIHoiLz4NCjxwYXRoIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjEuMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9IiBNMzkyLjEwNTg5Niw1NDQuODkxNjYzICAgQzQwNy4zODE1MzEsNTU5LjAzNjk4NyA0MjIuMDcwODYyLDU3My4zMjMxMjAgNDM3LjU3MzI0Miw1ODYuNjY0NDkwICAgQzQ0Ni45MTAxODcsNTk0LjY5OTg5MCA0NDcuNDAyMDM5LDU5My45MzkyMDkgNDU3LjExMzMxMiw1ODYuNDg1NTk2ICAgQzQ2OC4zMjUyNTYsNTc3Ljg4MDI0OSA0NzkuMTY3NjAzLDU2OC42Mzk5NTQgNDkxLjEwMzA4OCw1NjEuMTY0MzA3ICAgQzUxMi41NTM0MDYsNTQ3LjcyOTE4NyA1MzMuODEyMjU2LDU0OS41MDgzNjIgNTUzLjc2MzM2Nyw1NjUuMTA2MjYyICAgQzU3MS4wMDU2MTUsNTc4LjU4NjMwNCA1ODUuMjE0NDc4LDU5NC44OTQwNDMgNTk2Ljc4OTc5NSw2MTMuMzYxNTcyICAgQzYwNi41MzUyNzgsNjI4LjkwOTYwNyA2MDQuODY5NjI5LDY0Mi40MDUwOTAgNTkxLjE2NzYwMyw2NTUuNzE2Nzk3ICAgQzU2Ni45MTgyNzQsNjc5LjI3NTQ1MiA1MzguMDI2NjExLDY5MS4wMjgwNzYgNTAzLjc1NDA1OSw2ODguNTI2NzMzICAgQzQ3Mi41Njk2MTEsNjg2LjI1MDczMiA0NDUuMjUyMDc1LDY3My42NTYxMjggNDE5LjMyMjE0NCw2NTcuNDQ1MTkwICAgQzM3NC40NDI1OTYsNjI5LjM4NzIwNyAzMzguMjIyNDczLDU5Mi4xNjU0NjYgMzA3LjM0OTE4Miw1NDkuNTkxMzA5ICAgQzI3My4yNTY2MjIsNTAyLjU3Nzg1MCAyNDYuODc0ODkzLDQ1MS42MTM4NjEgMjMwLjkwNjk4MiwzOTUuNTc3NTc2ICAgQzIyMS43OTM5MTUsMzYzLjU5Njk4NSAyMTguMjI1MDUyLDMzMC45NDUwNjggMjE5Ljk3MjIyOSwyOTcuNzA5NTY0ICAgQzIyMS4yOTY5NTEsMjcyLjUxMDI1NCAyMzEuOTk4ODcxLDI1MS4xMDA3NTQgMjQ3LjM1MzYyMiwyMzEuOTI5OTMyICAgQzI1NS4yMTgxNTUsMjIyLjExMDgyNSAyNjMuOTg5Njg1LDIxMi43NjA4NjQgMjczLjU2Nzg3MSwyMDQuNjMyNDYyICAgQzI4Ny42MzkyMjEsMTkyLjY5MTA0MCAzMDQuNTY0MjA5LDE5MS4xNTk4OTcgMzE4LjUyNjU4MSwyMDAuMjc1NDk3ICAgQzMyNC44OTEwODMsMjA0LjQzMDcyNSAzMzAuNjkwNzY1LDIxMC4zNTY5MTggMzM0LjkzNDYwMSwyMTYuNjkzNDIwICAgQzM1MC45Njk4MTgsMjQwLjYzNTcxMiAzNjAuMjkwMjgzLDI2Ny4wMTc5MTQgMzYyLjMyODc5NiwyOTYuMDEyNzg3ICAgQzM2Mi44Mjc2MDYsMzAzLjEwNzU0NCAzNjAuOTY0MjAzLDMwNy40ODY1NDIgMzU1LjkyMDEwNSwzMTIuMjY4MDY2ICAgQzM0NS4xMTIwMzAsMzIyLjUxMzU4MCAzMzIuNTYwODIyLDMyOS44NDAxNDkgMzE5LjY0MjYwOSwzMzYuODI4Nzk2ICAgQzMxMy44MDIxNTUsMzM5Ljk4ODQ2NCAzMDguMTAzMTQ5LDM0My40ODUwMTYgMzAyLjY2NDAwMSwzNDcuMjkxNzE4ICAgQzI5Ni4wNTE1NDQsMzUxLjkxOTU4NiAyOTMuMjE1MjQwLDM1OC41OTcyNjAgMjkzLjMwOTkwNiwzNjYuNjk1ODYyICAgQzI5My40Nzc5NjYsMzgxLjA2Njg5NSAyOTguNTAzNjMyLDM5NC4xNzI5NDMgMzA0LjI2NTU2NCw0MDYuODk1NDQ3ICAgQzMyNi45MjgxOTIsNDU2LjkzNTM2NCAzNTUuMjY4MjgwLDUwMy40MjUxMTAgMzkyLjEwNTg5Niw1NDQuODkxNjYzICB6Ii8+DQo8L3N2Zz4NCg==';
+
+// Global helper: create colored contact SVG with colored ring + white phone
+function createColoredContactSvg(bgColor) {
+  const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 861">
+<path fill="#ffffff" opacity="1" stroke="none" d="M425,862C283.333,862 142.167,862 1,862C1,575 1,288 1,1C274.333,1 547.666,1 821,1C821,288 821,575 821,862C689.167,862 557.333,862 425,862M454.029,839.641C473.001,836.124 492.228,833.62 510.905,828.928C667.801,789.521 786.795,656.085 807.857,495.27C816.52,429.123 809.411,364.419 786.026,301.576C721.074,127.025 542.461,18.924 354.198,46.003C273.03,57.677 201.003,90.219 141.274,146.737C31.019,251.068 -9.871,379.098 20.35,527.383C53.869,691.851 192.867,817.514 359.772,838.863C390.804,842.833 421.974,841.558 454.029,839.641z"/>
+<path fill="${bgColor}" opacity="1" stroke="none" d="M453.567,839.677C421.974,841.558 390.804,842.833 359.772,838.863C192.867,817.514 53.869,691.851 20.35,527.383C-9.871,379.098 31.019,251.068 141.274,146.737C201.003,90.219 273.03,57.677 354.198,46.003C542.461,18.924 721.074,127.025 786.026,301.576C809.411,364.419 816.52,429.123 807.857,495.27C786.795,656.085 667.801,789.521 510.905,828.928C492.228,833.62 473.001,836.124 453.567,839.677M391.862,544.635C355.268,503.425 326.928,456.935 304.266,406.895C298.504,394.173 293.478,381.067 293.31,366.696C293.215,358.597 296.052,351.92 302.664,347.292C308.103,343.485 313.802,339.988 319.643,336.829C332.561,329.84 345.112,322.514 355.92,312.268C360.964,307.487 362.828,303.108 362.329,296.013C360.29,267.018 350.97,240.636 334.935,216.693C330.691,210.357 324.891,204.431 318.527,200.275C304.564,191.16 287.639,192.691 273.568,204.632C263.99,212.761 255.218,222.111 247.354,231.93C231.999,251.101 221.297,272.51 219.972,297.71C221.297,272.51 231.999,251.101 247.354,231.93C255.218,222.111 263.99,212.761 273.568,204.632C287.639,192.691 304.564,191.16 318.527,200.275C324.891,204.431 330.691,210.357 334.935,216.693C350.97,240.636 360.29,267.018 362.329,296.013C362.828,303.108 360.964,307.487 355.92,312.268C345.112,322.514 332.561,329.84 319.643,336.829C313.802,339.988 308.103,343.485 302.664,347.292C296.052,351.92 293.215,358.597 293.31,366.696C293.478,381.067 298.504,394.173 304.266,406.895C326.928,456.935 355.268,503.425 391.862,544.635z"/>
+<path fill="#ffffff" opacity="1" stroke="none" d="M392.106,544.892C407.382,559.037 422.071,573.323 437.573,586.664C446.91,594.7 447.402,593.939 457.113,586.486C468.325,577.88 479.168,568.64 491.103,561.164C512.553,547.729 533.812,549.508 553.763,565.106C571.006,578.586 585.214,594.894 596.79,613.362C606.535,628.91 604.87,642.405 591.168,655.717C566.918,679.275 538.027,691.028 503.754,688.527C472.57,686.251 445.252,673.656 419.322,657.445C374.443,629.387 338.222,592.165 307.349,549.591C273.257,502.578 246.875,451.614 230.907,395.578C221.794,363.597 218.225,330.945 219.972,297.71C221.297,272.51 231.999,251.101 247.354,231.93C255.218,222.111 263.99,212.761 273.568,204.632C287.639,192.691 304.564,191.16 318.527,200.275C324.891,204.431 330.691,210.357 334.935,216.693C350.97,240.636 360.29,267.018 362.329,296.013C362.828,303.108 360.964,307.487 355.92,312.268C345.112,322.514 332.561,329.84 319.643,336.829C313.802,339.988 308.103,343.485 302.664,347.292C296.052,351.92 293.215,358.597 293.31,366.696C293.478,381.067 298.504,394.173 304.266,406.895C326.928,456.935 355.268,503.425 392.106,544.892z"/>
+</svg>`;
+  return 'data:image/svg+xml;base64,' + btoa(svgContent);
+}
+
+async function inlineSvgAsDataUrl(imgSelector) {
+  // Use the embedded base64 SVG
+  document.querySelectorAll(imgSelector).forEach(img => {
+    img.setAttribute('src', CONTACT_ICON_BASE64);
+  });
+  console.log('Inlined SVG from embedded base64');
+  return true;
+}
+
+/* ---------- Footer and color functions ---------- */
+function updateFooterInfo() {
+  const storeNameVal = document.getElementById("footerName").value.trim() || "Store Name";
+  const whatsappVal = document.getElementById("footerWhatsApp").value.trim();
+  const separator = `<span class="separator">|</span>`;
+  const contactLogo = `<span class="contact-icon"><img src="/static/images/contact-logo.svg" alt="phone"></span>`;
+
+  let footerHTML = `<span class="store-address">${escapeHtml(storeNameVal)}</span>`;
+  if (whatsappVal) {
+    footerHTML += `${separator}${contactLogo}<span class="store-mobile">${escapeHtml(whatsappVal)}</span>`;
+  }
+
+  const footerEl = document.getElementById("storeFooterName");
+  if (footerEl) {
+    footerEl.innerHTML = footerHTML;
+    footerEl.style.display = "inline-flex";
+    footerEl.style.alignItems = "center";
+    footerEl.style.justifyContent = "center";
+    footerEl.style.whiteSpace = "nowrap";
+    footerEl.style.pointerEvents = "none";
+  }
+
+  // give browser a moment to reflow then adjust sizes
+  setTimeout(() => {
+    adjustFooterFontSize();
+    adjustFooterPosition();
+  }, 40);
+}
+
+/* ---------- Single robust footer font-size function (replaces duplicates) ---------- */
+async function adjustFooterFontSize() {
+  // Wait for fonts to stabilize so measurements are accurate
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch(e){ /* ignore */ }
+  }
+  const footers = document.querySelectorAll("#storeFooterName, #storeFooterNameFinal");
+  footers.forEach(footer => {
+    const addr = footer.querySelector(".store-address");
+    if (!addr) return;
+
+    // Keep address on single line for footer
+    addr.style.setProperty('white-space', 'nowrap', 'important');
+    addr.style.setProperty('display', 'inline', 'important');
+
+    const text = (addr.textContent || "").trim();
+    const length = text.length;
+    const hasDevanagari = /[\u0900-\u097F]/.test(text);
+
+    let fontSize;
+  
+    if (length <= 20) fontSize = 17;
+    else if (length <= 30) fontSize = 16;
+    else if (length <= 40) fontSize = 15;
+    else if (length <= 55) fontSize = 14;
+    else if (length <= 70) fontSize = 13;
+    else if (length <= 90) fontSize = hasDevanagari ? 13 : 12;
+    else if (length <= 120) fontSize = hasDevanagari ? 11 : 11;
+    else if (length <= 150) fontSize = hasDevanagari ? 10 : 10;
+    else if (length <= 190) fontSize = hasDevanagari ? 9 : 9;
+    else fontSize = 8;   // 🔴 never smaller than 8px
+
+    function applySize(s) {
+      addr.style.setProperty('font-size', s + 'px', 'important');
+      footer.querySelectorAll('.store-mobile, .separator').forEach(el => {
+        el.style.setProperty('font-size', Math.max(8, s) + 'px', 'important');
+      });
+    }
+    applySize(fontSize);
+    const footerWidth = Math.max(50, footer.clientWidth || (footer.getBoundingClientRect && footer.getBoundingClientRect().width) || 794);
+    let siblingsWidth = 0;
+    Array.from(footer.children).forEach(ch => {
+      if (ch === addr) return;
+      ch.style.display = ch.style.display || 'inline-block';
+      siblingsWidth += (ch.getBoundingClientRect && ch.getBoundingClientRect().width) || 0;
+    });
+    const paddingAllowance = 20;
+    const availableWidth = Math.max(40, footerWidth - siblingsWidth - paddingAllowance);
+
+    const minFont = 4;
+    let iter = 0;
+    while (addr.scrollWidth > availableWidth && fontSize > minFont && iter < 80) {
+      fontSize -= 0.3;
+      applySize(fontSize);
+      iter++;
+    }
+
+    if (addr.scrollWidth > availableWidth) {
+      addr.style.setProperty('max-width', (availableWidth - 6) + 'px', 'important');
+      addr.style.setProperty('text-overflow', 'ellipsis', 'important');
+      addr.style.setProperty('overflow', 'hidden', 'important');
+      addr.style.setProperty('white-space', 'nowrap', 'important');
+    } else {
+      addr.style.removeProperty('max-width');
+      addr.style.setProperty('text-overflow', 'clip', 'important');
+      addr.style.setProperty('overflow', 'visible', 'important');
+      addr.style.setProperty('white-space', 'nowrap', 'important');
+    }
+  });
+}
+
+function adjustFooterShift() {
+    const footer = document.getElementById("storeFooterName");
+    if (!footer) return;
+
+    const addr = footer.querySelector(".store-address");
+    if (!addr) return;
+
+    const length = addr.textContent.trim().length;
+
+    if (length > 60) {
+        footer.classList.add("long");
+    } else {
+        footer.classList.remove("long");
+    }
+}
+
+function applyColors(){
+  const storeNameColor = document.getElementById("storeNameColor").value;
+  const storeName = document.getElementById("storeFooterName");
+  if (storeName) storeName.style.color = storeNameColor;
+
+  // make mobile dark
+  document.querySelectorAll('.store-mobile').forEach(m => m.style.color = '#000');
+}
+
+function applyFooterColor(){
+  const c = document.getElementById("footerTextColor").value;
+  document.querySelectorAll(".store-address, .separator, .store-mobile").forEach(el => {
+    el.style.setProperty('color', c, 'important');
+    el.style.fontWeight = "600";
+  });
+  document.querySelectorAll("#storeFooterName, #storeFooterNameFinal").forEach(el => {
+    el.style.setProperty('color', c, 'important');
+  });
+
+  // Apply color to contact logo and keep phone icon white
+  document.querySelectorAll(".contact-icon").forEach(icon => {
+    icon.style.setProperty('color', c, 'important');
+    // Set inner phone icon (img/svg) to white
+    const phoneImg = icon.querySelector('img, svg');
+    if (phoneImg) {
+      phoneImg.style.filter = 'brightness(0) invert(1)'; // makes image white
+      phoneImg.style.color = '#fff'; // for SVG
+      if (phoneImg.tagName.toLowerCase() === 'svg') {
+        phoneImg.setAttribute('fill', '#fff');
+      }
+    }
+  });
+  
+  // Update all contact logo images with the new colored SVG and set .contact-icon color
+  document.querySelectorAll(".contact-icon").forEach(icon => {
+    icon.style.setProperty('color', c, 'important');
+    const img = icon.querySelector('img');
+    if (img) {
+      // Force reload by appending a unique query string
+      img.src = createColoredContactSvg(c) + `#${Date.now()}`;
+      img.style.removeProperty('filter');
+    }
+  });
+}
+
+/* ---------- Footer position ---------- */
+function adjustFooterPosition(){
+  const footers = document.querySelectorAll("#storeFooterName, #storeFooterNameFinal");
+  footers.forEach(footer => {
+    const textLength = footer.textContent.trim().length;
+    
+    // Adjust vertical position
+    if (textLength < 80) footer.style.bottom = "38px";
+    else if (textLength < 128) footer.style.bottom = "29px";
+    else footer.style.bottom = "28px";
+    
+    // Keep centered regardless of length
+    footer.style.left = '50%';
+    footer.style.transform = 'translateX(-50%)';
+    footer.style.textAlign = 'center';
+    footer.style.maxWidth = '95%';
+  });
+}
+
+/* ---------- Font wait helper for html2canvas / canvas correctness ---------- */
+async function waitForLangFont(lang){
+  const fam = LANG_FONT_MAP[lang] || "NotoSans";
+  try {
+    if (document.fonts && document.fonts.load) {
+      await document.fonts.load(`16px "${fam}"`);
+      await document.fonts.ready;
+    } else {
+      await new Promise(r => setTimeout(r, 250));
+    }
+  } catch(e){ console.warn("font load err", e); }
+}
+
+/* ---------- sync final layer helper for clones (keeps background + footer) ---------- */
+function syncFinalLayerFor(box){
+  if(!box) return;
+  // ensure final layer exists
+  let tgt = box.querySelector("[data-final-template]");
+  if(!tgt){
+    tgt = document.createElement("div");
+    tgt.setAttribute("data-final-template","1");
+    tgt.style.position = "absolute";
+    tgt.style.inset = "0";
+    tgt.style.zIndex = 10;
+    tgt.style.pointerEvents = "none";
+    tgt.style.backgroundSize = "cover";
+    tgt.style.backgroundPosition = "center";
+    tgt.style.backgroundRepeat = "no-repeat";
+    box.appendChild(tgt);
+  }
+  const bgImage = window.getComputedStyle(box).backgroundImage;
+  const bgColor = window.getComputedStyle(box).backgroundColor;
+  if (bgImage && bgImage !== 'none') { tgt.style.backgroundImage = bgImage; tgt.style.backgroundColor = 'transparent'; }
+  else { tgt.style.backgroundImage = ''; tgt.style.backgroundColor = bgColor || 'transparent'; }
+
+  // build final footer (storeFooterNameFinal) if not present
+  let footerFinal = box.querySelector("#storeFooterNameFinal");
+  if(!footerFinal){
+    footerFinal = document.createElement("div");
+    footerFinal.id = "storeFooterNameFinal";
+    footerFinal.style.position = "absolute";
+    footerFinal.style.bottom = "30px";
+    footerFinal.style.left = "50%";
+    footerFinal.style.transform = "translateX(-50%)";
+    footerFinal.style.zIndex = 20;
+    footerFinal.style.pointerEvents = "none";
+    box.appendChild(footerFinal);
+  }
+
+  // copy current editor footer into final footer
+  const editorFooter = box.querySelector("#storeFooterName") || document.getElementById("storeFooterName");
+  let addressText = "", phoneText = "";
+  if (editorFooter) {
+    const addr = editorFooter.querySelector(".store-address");
+    const mobile = editorFooter.querySelector(".store-mobile");
+    if (addr) addressText = addr.textContent.trim(); else addressText = editorFooter.textContent.trim();
+    if (mobile) phoneText = mobile.textContent.trim();
+  }
+  footerFinal.innerHTML = '';
+  const spanAddr = document.createElement("span");
+  spanAddr.className = "store-address";
+  spanAddr.textContent = addressText;
+  footerFinal.appendChild(spanAddr);
+  if (phoneText) {
+    const sep = document.createElement("span");
+    sep.className = "separator"; sep.textContent = " | ";
+    const spanPhone = document.createElement("span");
+    spanPhone.className = "store-mobile"; spanPhone.textContent = phoneText;
+    footerFinal.appendChild(sep); footerFinal.appendChild(spanPhone);
+  }
+
+  // ensure contact icon correct
+  ensureContactIconAfterSeparator(box);
+}
+
+function cloneExactFooter(sourceBox, targetBox) {
+    const src = sourceBox.querySelector("#storeFooterName");
+    const dst = targetBox.querySelector("#storeFooterNameFinal");
+
+    if (!src || !dst) return;
+
+    dst.innerHTML = src.innerHTML;
+
+    // Copy classes exactly
+    dst.className = src.className;
+
+    // Copy all inline styles exactly
+    dst.style.cssText = src.style.cssText;
+
+    // Fix position + centering
+    dst.style.left = src.style.left;
+    dst.style.bottom = src.style.bottom;
+    dst.style.transform = src.style.transform;
+
+    // Fix display
+    dst.style.display = "inline-flex";
+    dst.style.alignItems = "center";
+    dst.style.justifyContent = "center";
+    dst.style.whiteSpace = "nowrap";
+}
+/* ensure contact icon exists after the separator (safe insert) */
+function ensureContactIconAfterSeparator(container = document) {
+  const footers = container.querySelectorAll('#storeFooterName, #storeFooterNameFinal');
+  footers.forEach(f => {
+    const sep = f.querySelector('.separator');
+    let icon = f.querySelector('.contact-icon');
+    if (!sep) return;
+    // if icon already present but not directly after separator, move it
+    if (icon) {
+      const next = sep.nextElementSibling;
+      if (next !== icon) {
+        sep.insertAdjacentElement('afterend', icon);
+      }
+      return;
+    }
+    // create and insert icon span (use existing svg path if you have it)
+    icon = document.createElement('span');
+    icon.className = 'contact-icon';
+    // Use <img> - inlining helper will replace its src
+    icon.innerHTML = `<img src="/static/images/contact-logo.svg" alt="phone" />`;
+    sep.insertAdjacentElement('afterend', icon);
+  });
+}
+
+/* run fix once, and again after a short delay (handles async clones) */
+function runFooterFixes(scope = document) {
+  try {
+    ensureContactIconAfterSeparator(scope);
+    adjustFooterFontSize().catch(()=>{});
+    adjustFooterPosition();
+  } catch (e) {
+    console.warn('footer fix error', e);
+  }
+}
+
+/* run on load and when templates are generated / cloned */
+window.addEventListener('load', async () => {
+  // attempt to inline the SVG asap
+  await inlineSvgAsDataUrl('.contact-icon img');
+  setTimeout(() => {
+    runFooterFixes(document);
+  }, 120);
+});
+window.addEventListener('resize', () => { setTimeout(() => runFooterFixes(document), 80); });
+
+/* ---------- Template upload (single background) ---------- */
+document.getElementById("templateUpload").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const url = ev.target.result;
+
+    // ⭐ Save DataURL globally so we can reuse it for A4 / HD downloads if needed
+    TEMPLATE_BG_DATA_URL = url;
+
+    // Apply as background on the main template box
+    templateBox.style.backgroundImage = `url(${url})`;
+    templateBox.style.backgroundSize = "cover";
+    templateBox.style.backgroundPosition = "center";
+
+    alert("Template uploaded. Now choose language and click 'Generate Templates'.");
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ---------- Preloaded templates (small) ---------- */
+const preloadedTemplates = ["template1.jpg","template2.jpg"];
+preloadedTemplates.forEach(src => {
+  const slide = document.createElement("img");
+  slide.src = src;
+  slide.alt = src;
+  templateSlider.appendChild(slide);
+  slide.addEventListener("click", () => {
+    templateBox.style.backgroundImage = `url(${src})`;
+    templateBox.style.backgroundSize = "cover";
+    templateBox.style.backgroundPosition = "center";
+  });
+});
+
+/* ---------- Excel upload (multi-sheet aware) ---------- */
+document.getElementById("storesExcel").addEventListener("change", async function(e){
+  const file = e.target.files[0];
+  if (!file) return alert("Please upload an Excel file!");
+  const buffer = await file.arrayBuffer();
+  const workbook = XLSX.read(buffer, { type: "array" });
+
+  // If workbook has >1 sheet, populate excelDataBySheet and sheet options
+  excelDataBySheet = {};
+  workbook.SheetNames.forEach(sheetName => {
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
+    excelDataBySheet[sheetName] = rows;
+  });
+
+  // For single-sheet fallback set excelData too
+  excelData = excelDataBySheet[workbook.SheetNames[0]] || [];
+
+  currentSheetName = workbook.SheetNames[0];
+
+  // Update languageSelect with sheet options (tagged as sheet::)
+  const langSelect = document.getElementById("languageSelect");
+  // remove previously added sheet options
+  Array.from(langSelect.options).forEach(opt => { if(opt.dataset && opt.dataset.sheet === "1") opt.remove(); });
+
+  workbook.SheetNames.forEach(sheetName => {
+    const opt = document.createElement("option");
+    opt.value = "sheet::" + sheetName;
+    opt.textContent = sheetName;
+    opt.dataset.sheet = "1";
+    langSelect.appendChild(opt);
+  });
+
+  // Populate stateFilter with sheet names as choices
+  const stateFilter = document.getElementById("stateFilter");
+  stateFilter.innerHTML = '<option value="">-- All States --</option>';
+  workbook.SheetNames.forEach(sn => {
+    const o = document.createElement("option");
+    o.value = sn; o.textContent = sn;
+    stateFilter.appendChild(o);
+  });
+  stateFilter.value = currentSheetName;
+  langSelect.value = "sheet::" + currentSheetName;
+
+  console.log("✅ Excel loaded. Sheets:", workbook.SheetNames);
+  alert("✔ Loaded sheets: " + workbook.SheetNames.join(", "));
+});
+
+/* helper: checks if generated excel columns contain translated cols */
+function checkLanguageColumnsSingle() {
+  if (!excelData || !excelData.length) return;
+  const LANGS = ["hi","gu","mr","ta","te","bn","kn"];
+  const columns = Object.keys(excelData[0]);
+  const available = [];
+  LANGS.forEach(lang => {
+    // Check for multiple variations (e.g., address_ta and address_tm for Tamil)
+    const variations = [
+      `address_${lang}`,
+      lang === 'ta' ? 'address_tm' : null,
+      lang === 'ta' ? 'address_tamil' : null
+    ].filter(Boolean);
+    
+    const found = variations.some(v => columns.some(c => c.toLowerCase() === v.toLowerCase()));
+    if (found) available.push(lang.toUpperCase());
+  });
+  const statusEl = document.getElementById("langColumnStatus");
+  statusEl.innerHTML = available.length ? `<span style="color:#28a745;">✅ Translated: ${available.join(", ")}</span>` : `<span style="color:#dc3545;">❌ No translations yet</span>`;
+}
+
+/* TEST helper: add dummy translations to excelData for quick testing (single-sheet) */
+function addDummyTranslations() {
+  if (!excelData || !excelData.length) { alert("Upload Excel first"); return; }
+  const addrKey = Object.keys(excelData[0]).find(k => k.toLowerCase().includes("address"));
+  if (!addrKey) { alert("No address column found"); return; }
+  excelData.forEach(store => {
+    const original = store[addrKey] || "";
+    ["hi","gu","mr","ta","te","bn","kn"].forEach(l => store[`address_${l}`] = `[${l.toUpperCase()}] ${original}`);
+  });
+  checkLanguageColumnsSingle();
+  alert("Dummy translations added.");
+}
+
+/* ---------- Generator: Multi-sheet variant ---------- */
+async function generateTemplatesFromSheet(){
+  const container = document.getElementById("templatesContainer");
+  container.innerHTML = "";
+
+  const selectedState = document.getElementById("stateFilter").value;
+  const sheetToUse = selectedState || currentSheetName;
+  if (!sheetToUse || !excelDataBySheet[sheetToUse] || !excelDataBySheet[sheetToUse].length) {
+    alert("No sheet data found. Please upload Excel and select a sheet.");
+    return;
+  }
+  const rows = excelDataBySheet[sheetToUse];
+  const keys = Object.keys(rows[0] || {});
+  
+  // Debug logging
+  console.log("Excel columns found:", keys);
+  
+  const addressKey = keys.find(k => k.toLowerCase().includes("address") && !k.toLowerCase().includes("_")) || keys.find(k=>k.toLowerCase().includes("address"));
+  const mobileKey = keys.find(k => k.toLowerCase().includes("mobile") || k.toLowerCase().includes("phone"));
+
+  console.log("English address key:", addressKey);
+  console.log("Mobile key:", mobileKey);
+
+  // Detect all language columns (not just Marathi)
+  const langColumns = [];
+  const langConfig = {
+    mr: { names: ['address_mr', 'address_marathi'], font: "'Noto Sans Devanagari', 'Noto Sans', Arial, sans-serif", badge: 'MR' },
+    tm: { names: ['address_tm', 'address_tamil'], font: "'Noto Sans Tamil', 'Noto Sans', Arial, sans-serif", badge: 'TM' },
+    ta: { names: ['address_ta'], font: "'Noto Sans Tamil', 'Noto Sans', Arial, sans-serif", badge: 'TA' },
+    te: { names: ['address_te', 'address_telugu'], font: "'Noto Sans Telugu', 'Noto Sans', Arial, sans-serif", badge: 'TE' },
+    hi: { names: ['address_hi', 'address_hindi'], font: "'Noto Sans Devanagari', 'Noto Sans', Arial, sans-serif", badge: 'HI' },
+    gu: { names: ['address_gu', 'address_gujarati'], font: "'Noto Sans Gujarati', 'Noto Sans', Arial, sans-serif", badge: 'GU' },
+    bn: { names: ['address_bn', 'address_bengali'], font: "'Noto Sans Bengali', 'Noto Sans', Arial, sans-serif", badge: 'BN' },
+    kn: { names: ['address_kn', 'address_kannada'], font: "'Noto Sans Kannada', 'Noto Sans', Arial, sans-serif", badge: 'KN' }
+  };
+
+  // Find all available language columns (avoid duplicates)
+  const alreadyAddedColumns = new Set();
+  for (const [langCode, config] of Object.entries(langConfig)) {
+    for (const colName of config.names) {
+      const foundKey = keys.find(k => k.toLowerCase() === colName.toLowerCase());
+      if (foundKey && !alreadyAddedColumns.has(foundKey.toLowerCase())) {
+        console.log(`Found language column: ${foundKey} for ${langCode}`);
+        langColumns.push({ key: foundKey, ...config });
+        alreadyAddedColumns.add(foundKey.toLowerCase());
+        break;
+      }
+    }
+  }
+  
+  console.log("Detected language columns:", langColumns);
+  
+  if (langColumns.length === 0) {
+    console.warn("⚠️ No language columns found. Only English templates will be generated.");
+  } else {
+    console.log(`✅ Will generate ${langColumns.length} language template(s) per store:`, langColumns.map(l => l.badge).join(', '));
+  }
+
+  rows.forEach((store,i) => {
+    console.log(`\n--- Processing store ${i+1} ---`);
+    
+    // English clone
+    const cloneEn = templateBox.cloneNode(true);
+    cloneEn.id = `template_sheet_${i}_en`;
+    cloneEn.style.display = "block";
+    cloneEn.style.margin = "20px auto";
+    cloneEn.style.position = "relative";
+
+    const footerElEn = cloneEn.querySelector("#storeFooterName");
+    if (footerElEn) {
+      footerElEn.style.fontFamily = "'Noto Sans', Arial, sans-serif";
+      footerElEn.innerHTML = `<span class="store-address">${escapeHtml(store[addressKey] || "")}</span>${store[mobileKey] ? `<span class="separator">|</span><span class="contact-icon"><img src="/static/images/contact-logo.svg" alt="phone"></span><span class="store-mobile">${escapeHtml(store[mobileKey] || "")}</span>` : ""}`;
+    }
+    const badge = document.createElement("div"); badge.className = "badge-debug"; badge.textContent = "EN";
+    cloneEn.appendChild(badge);
+    container.appendChild(cloneEn);
+    syncFinalLayerFor(cloneEn);
+    console.log(`  ✓ Created English template for store ${i+1}`);
+
+    // Generate clones for all detected language columns
+    console.log(`  Checking ${langColumns.length} language column(s)...`);
+    langColumns.forEach(langCol => {
+      if (store[langCol.key]) {
+        console.log(`  ✓ Creating ${langCol.badge} template for store ${i+1} using column "${langCol.key}"`);
+        const cloneLang = templateBox.cloneNode(true);
+        cloneLang.id = `template_sheet_${i}_${langCol.badge.toLowerCase()}`;
+        cloneLang.style.display = "block";
+        cloneLang.style.margin = "20px auto";
+        cloneLang.style.position = "relative";
+        const footerElLang = cloneLang.querySelector("#storeFooterName");
+        if (footerElLang) {
+          footerElLang.style.fontFamily = langCol.font;
+          footerElLang.innerHTML = `<span class="store-address">${escapeHtml(store[langCol.key])}</span>${store[mobileKey] ? `<span class="separator">|</span><span class="contact-icon"><img src="/static/images/contact-logo.svg" alt="phone"></span><span class="store-mobile">${escapeHtml(store[mobileKey] || "")}</span>` : ""}`;
+        }
+        const badgeLang = document.createElement("div"); 
+        badgeLang.className = "badge-debug"; 
+        badgeLang.textContent = langCol.badge;
+        cloneLang.appendChild(badgeLang);
+        container.appendChild(cloneLang);
+        syncFinalLayerFor(cloneLang);
+      } else {
+        console.log(`  ⊗ Skipping ${langCol.badge} for store ${i+1} - no data in column "${langCol.key}"`);
+      }
+    });
+  });
+
+  // ensure SVGs are inlined in newly created clones
+  await inlineSvgAsDataUrl('.contact-icon img');
+  setTimeout(() => { adjustFooterFontSize(); adjustFooterPosition(); }, 150);
+  
+  const langSummary = langColumns.length > 0 
+    ? `\n\nLanguages found: ${langColumns.map(l => l.badge).join(", ")}` 
+    : "\n\nNo language columns detected (only English)";
+  alert(`✅ Generated ${rows.length} templates for sheet: ${sheetToUse}${langSummary}`);
+}
+
+/* ---------- Generator: Single sheet uploaded-template variant ---------- */
+async function generateTemplatesFromUploadedTemplate({ selectedState = "" } = {}) {
+  if (!excelData || !excelData.length) {
+    alert("Please upload Excel first.");
+    return;
+  }
+  const lang = document.getElementById("languageSelect").value || "en";
+  const container = document.getElementById("templatesContainer");
+  container.innerHTML = "";
+
+  // map keys case-insensitive
+  const originalKeys = Object.keys(excelData[0] || {});
+  const keyMap = {}; originalKeys.forEach(k => keyMap[k.toLowerCase()] = k);
+  const addressKey = keyMap["address"] || originalKeys.find(k => k.toLowerCase().includes("address"));
+  const phoneKey = keyMap["mobile"] || keyMap["phone"] || originalKeys.find(k => k.toLowerCase().includes("mobile") || k.toLowerCase().includes("phone"));
+  const stateKey = keyMap["state"] || originalKeys.find(k => k.toLowerCase().includes("state"));
+
+  let rows = excelData;
+  if (selectedState && stateKey){ rows = rows.filter(r => (String(r[stateKey] || "")).toLowerCase() === selectedState.toLowerCase()); }
+
+  for (let i = 0; i < rows.length; i++){
+    const store = rows[i];
+    const clone = templateBox.cloneNode(true);
+    clone.id = `template_clone_${i}_${lang}`;
+    clone.style.display = "block";
+    clone.style.margin = "20px auto";
+    clone.style.position = "relative";
+    clone.dataset.lang = lang;
+
+    // Try multiple language column variations (e.g., address_ta, address_tm for Tamil)
+    const langVariations = [
+      `address_${lang}`,
+      lang === 'ta' ? 'address_tm' : null,  // Tamil can be address_tm
+      lang === 'ta' ? 'address_tamil' : null
+    ].filter(Boolean);
+    
+    let langColKey = null;
+    for (const variation of langVariations) {
+      langColKey = originalKeys.find(k => k.toLowerCase() === variation.toLowerCase());
+      if (langColKey) break;
+    }
+    
+    let addressText = "";
+    if (langColKey && store[langColKey]) addressText = store[langColKey];
+    else addressText = (addressKey && store[addressKey]) || store["Address"] || store["address"] || "";
+
+    const mobileText = (phoneKey && store[phoneKey]) || store["Mobile"] || store["mobile"] || store["Phone"] || store["phone"] || "";
+
+    const footerEl = clone.querySelector("#storeFooterName");
+    if (!footerEl) continue;
+    footerEl.innerHTML = `<span class="store-address">${escapeHtml(addressText)}</span>${mobileText ? `<span class="separator">|</span><span class="contact-icon"><img src="/static/images/contact-logo.svg" alt="phone"></span><span class="store-mobile">${escapeHtml(mobileText)}</span>` : ""}`;
+
+    Object.values(FONT_CLASS_MAP).forEach(c => clone.classList.remove(c));
+    const fontClass = FONT_CLASS_MAP[lang] || FONT_CLASS_MAP.en;
+    clone.classList.add(fontClass); footerEl.classList.add(fontClass);
+
+    const badge = document.createElement("div"); badge.className = "badge-debug"; badge.textContent = lang.toUpperCase();
+    clone.appendChild(badge);
+
+    container.appendChild(clone);
+    syncFinalLayerFor(clone);
+  }
+
+  // inline SVGs in clones
+  await inlineSvgAsDataUrl('.contact-icon img');
+  await waitForLangFont(lang);
+  setTimeout(() => { adjustFooterFontSize(); adjustFooterPosition(); }, 200);
+  alert(`✅ ${rows.length} templates generated for ${lang.toUpperCase()}`);
+}
+
+/* ---------- Attach generate button logic (decides multi/single sheet) ---------- */
+document.getElementById("generateStateTemplates").addEventListener("click", async () => {
+  const state = document.getElementById("stateFilter").value || "";
+  if (excelDataBySheet && Object.keys(excelDataBySheet).length > 0 && currentSheetName) {
+    await generateTemplatesFromSheet();
+  } else if (excelData && excelData.length > 0) {
+    await generateTemplatesFromUploadedTemplate({ selectedState: state });
+  } else {
+    alert("❌ Please upload Excel file first!");
+  }
+});
+
+/* also regenerate when languageSelect changes (single-sheet path) */
+document.getElementById("languageSelect").addEventListener("change", async () => {
+  if (excelData && excelData.length > 0) {
+    const state = document.getElementById("stateFilter").value || "";
+    await generateTemplatesFromUploadedTemplate({ selectedState: state });
+  }
+});
+
+/* ---------- OCR translation runner (calls backend /api/ocr_translate) ---------- */
+async function runOcrModelOnExcelAddresses() {
+  if (!excelData || !excelData.length) { alert("Please upload Excel file first!"); return; }
+  const LANGS = ["hi","gu","mr","ta","te","bn","kn"];
+  const addrKey = Object.keys(excelData[0]).find(k => k.toLowerCase().includes("address"));
+  if (!addrKey) { alert("❌ No address column found in Excel!"); return; }
+
+  const progressMsg = document.createElement("div");
+  progressMsg.id = "translationProgress";
+  progressMsg.style.cssText = `position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.9); color:white; padding:20px 40px; border-radius:10px; z-index:10000; font-size:18px; text-align:center;`;
+  progressMsg.innerHTML = `<div>🔄 Translating addresses...<br><span id="progressCount">0/${excelData.length}</span></div>`;
+  document.body.appendChild(progressMsg);
+
+  let successCount = 0, errorCount = 0;
+  for (let i=0;i<excelData.length;i++){
+    const store = excelData[i];
+    const engAddr = store[addrKey];
+    document.getElementById("progressCount").textContent = `${i+1}/${excelData.length}`;
+    if (!engAddr) continue;
+    try {
+      const res = await fetch("/api/ocr_translate", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ text: engAddr })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.translations) {
+        LANGS.forEach(l => store[`address_${l}`] = data.translations[l] || "");
+        successCount++;
+      } else {
+        console.warn("no translations for row", i);
+      }
+    } catch(err) {
+      errorCount++;
+      console.error("translation error", err);
+    }
+    await new Promise(r => setTimeout(r, 200));
+  }
+
+  document.getElementById("translationProgress")?.remove();
+  checkLanguageColumnsSingle();
+  alert(`Translation done. Success: ${successCount}, Failed: ${errorCount}`);
+}
+/* Download bilingual templates in HD - Both pages in high resolution A4 */
+async function downloadBilingualHD() {
+  alert("This function has been disabled.");
+  return; // Function disabled
+}
+
+/* Clear all generated templates */
+function clearAllTemplates() {
+  const container = document.getElementById("templatesContainer");
+  const templateBox = document.getElementById("templateBox");
+  
+  if (container) {
+    const confirmClear = confirm("Are you sure you want to clear all generated templates?");
+    if (confirmClear) {
+      // Clear generated templates container
+      container.innerHTML = "";
+      
+      // Reset main template box footer to default
+      const footerEl = templateBox?.querySelector("#storeFooterName");
+      if (footerEl) {
+        footerEl.innerHTML = "Default Store Name";
+      }
+      
+      // Clear any draggable elements (logos, text) added to templateBox
+      const draggables = templateBox?.querySelectorAll('.draggable');
+      if (draggables) {
+        draggables.forEach(el => el.remove());
+      }
+      
+      console.log("✓ All templates and content cleared");
+      alert("✅ All templates have been cleared!");
+    }
+  }
+}
+
+function makeAddressVisible(scope = document) {
+  scope.querySelectorAll('#storeFooterName, #storeFooterNameFinal').forEach(f => {
+    const addr = f.querySelector('.store-address');
+    // if address exists but not wrapped in white pill, ensure it keeps background
+    if (addr) {
+      // ensure inline-block and white background applied (safety)
+      addr.style.display = 'inline-block';
+      addr.style.whiteSpace = 'normal';
+      addr.style.overflow = 'visible';
+      addr.style.background = '#fff';
+      addr.style.zIndex = '60';
+      // keep separator and phone to the right of the pill
+      const sep = f.querySelector('.separator');
+      const phone = f.querySelector('.store-mobile');
+      if (sep && phone) {
+        // move separator+phone after the pill (if not already)
+        if (addr.nextElementSibling !== sep) {
+          addr.insertAdjacentElement('afterend', sep);
+        }
+        if (sep.nextElementSibling !== phone) {
+          sep.insertAdjacentElement('afterend', phone);
+        }
+      }
+    }
+  });
+}
+
+// run on load and when templates/clones are generated
+window.addEventListener('load', () => setTimeout(() => makeAddressVisible(document), 120));
+window.addEventListener('resize', () => setTimeout(() => makeAddressVisible(document), 120));
+
+async function downloadSuperHDA4() {
+  try {
+    if (!TEMPLATE_BG_DATA_URL) {
+      alert("Please upload a template first.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+
+    // A4 size in px at 300 DPI
+    const A4_WIDTH = 2480;
+    const A4_HEIGHT = 3508;
+
+    // Create a large canvas manually (NO html2canvas)
+    const canvas = document.createElement("canvas");
+    canvas.width = A4_WIDTH;
+    canvas.height = A4_HEIGHT;
+
+    const ctx = canvas.getContext("2d");
+
+    // Fill white background
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, A4_WIDTH, A4_HEIGHT);
+
+    // Draw background image cleanly
+    const bg = new Image();
+    bg.src = TEMPLATE_BG_DATA_URL;
+
+    await new Promise(resolve => { bg.onload = resolve; });
+
+    ctx.drawImage(bg, 0, 0, A4_WIDTH, A4_HEIGHT);
+
+    // Add footer text
+    const footerEl = document.getElementById("storeFooterNameFinal");
+    let address = "";
+    let mobile = "";
+
+    if (footerEl) {
+      const addrEl = footerEl.querySelector(".store-address");
+      const mobEl = footerEl.querySelector(".store-mobile");
+      address = addrEl ? addrEl.textContent.trim() : "";
+      mobile = mobEl ? mobEl.textContent.trim() : "";
+    }
+
+    const footerText = mobile ? `${address} | ${mobile}` : address;
+
+    // Draw text onto canvas
+    ctx.fillStyle = "#000";
+    ctx.font = "bold 48px Arial";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(footerText, A4_WIDTH / 2, A4_HEIGHT - 80);
+
+    // Convert canvas → image (compressed)
+    const finalImg = canvas.toDataURL("image/jpeg", 0.95); // not too big
+
+    // NOW add to PDF
+    const pdf = new jsPDF("p", "mm", "a4");
+    pdf.addImage(finalImg, "JPEG", 0, 0, 210, 297);
+    pdf.save("Super_HD_A4.pdf");
+
+  } catch (err) {
+    alert("Error: " + err.message);
+    console.error(err);
+  }
+}
+
+// Helper: read address + mobile from a template box
+function getFooterInfoFromBox(box) {
+  const footer =
+    box.querySelector("#storeFooterName") ||
+    box.querySelector("#storeFooterNameFinal");
+
+  let address = "";
+  let mobile = "";
+
+  if (footer) {
+    const addrEl = footer.querySelector(".store-address");
+    const mobEl = footer.querySelector(".store-mobile");
+    address = addrEl ? addrEl.textContent.trim() : (footer.textContent || "").trim();
+    mobile = mobEl ? mobEl.textContent.trim() : "";
+  }
+
+  return { address, mobile };
+}
+
+async function downloadAllPerfectA4() {
+  console.log("=== Starting Ultra HD A4 PDF Generator (NO html2canvas) ===");
+
+  try {
+    // 0) sanity checks
+    if (!TEMPLATE_BG_DATA_URL) {
+      alert("❌ Please upload your A4 template first (Template Upload).");
+      return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      alert("❌ PDF library (jsPDF) not loaded. Please refresh the page.");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+
+    // TRUE A4 SIZE in pixels (300 DPI)
+    const A4_W = 2480;
+    const A4_H = 3508;
+
+    // 🔹 ensure webfonts are ready (for NotoSans* in canvas)
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
+    }
+
+    // 🔹 read footer text color once
+    let footerTextColor = "#000000";
+    const footerColorInput = document.getElementById("footerTextColor");
+    if (footerColorInput && footerColorInput.value) {
+      footerTextColor = footerColorInput.value;
+    }
+
+    // 1) Load original SuperHD A4 background once
+    const bg = new Image();
+    bg.src = TEMPLATE_BG_DATA_URL;
+
+    await new Promise((res, rej) => {
+      bg.onload = () => res();
+      bg.onerror = (e) => rej(e);
+    });
+
+    // 1b) Load contact icon (SVG) once, colored by footerTextColor
+    const contactIcon = new Image();
+    contactIcon.src = createColoredContactSvg(footerTextColor);
+    let contactIconLoaded = false;
+
+    await new Promise((res) => {
+      contactIcon.onload = () => { contactIconLoaded = true; res(); };
+      contactIcon.onerror = (e) => {
+        console.warn("Contact icon failed to load, continuing without icon:", e);
+        contactIconLoaded = false;
+        res(); // continue without icon
+      };
+    });
+
+    // 2) Collect all generated templates that actually have a footer
+    let templates = document.querySelectorAll(
+      "#templatesContainer > .template-box, " +
+      "#templatesContainer > [id^='template_sheet_'], " +
+      "#templatesContainer > [id^='template_clone_'], " +
+      "#templatesContainer > div"
+    );
+    templates = Array.from(templates).filter(t => t.querySelector(".store-address"));
+
+    if (!templates.length) {
+      alert("❌ No templates found.\nPlease click 'Generate Templates' first.");
+      return;
+    }
+
+    // 3) Nice progress overlay
+    const overlay = document.createElement("div");
+    overlay.style.cssText = `
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:linear-gradient(135deg,#8b0000,#dc143c);
+      color:#fff;
+      padding:28px 48px;
+      border-radius:14px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.35);
+      font-size:18px;
+      font-weight:bold;
+      text-align:center;
+      z-index:99999;
+    `;
+    overlay.innerHTML = `💎 Generating Perfect A4 PDFs...<br><span style="font-size:14px;">0 / ${templates.length}</span>`;
+    document.body.appendChild(overlay);
+
+    // 4) Process each template
+    for (let i = 0; i < templates.length; i++) {
+      const box = templates[i];
+      overlay.innerHTML = `💎 Generating Perfect A4 PDFs...<br><span style="font-size:14px;">${i + 1} / ${templates.length}</span>`;
+
+      // 4a) Get footer text for this template
+      let address = "";
+      let mobile = "";
+      try {
+        const footerInfo = getFooterInfoFromBox(box);
+        address = footerInfo.address || "";
+        mobile = footerInfo.mobile || "";
+      } catch (err) {
+        console.error("Error getting footer info:", err);
+      }
+      const footerAddress = (address || "").trim();
+      const phoneText = (mobile || "").trim();
+      const hasPhone = !!phoneText;
+
+      // full text used only for measuring and font-size logic
+      const footerFullText = hasPhone
+        ? `${footerAddress} | ${phoneText}`
+        : footerAddress;
+
+      // 4b) Detect script to choose font family
+      const hasDeva     = /[\u0900-\u097F]/.test(footerFullText); // Hindi/Marathi
+      const hasTamil    = /[\u0B80-\u0BFF]/.test(footerFullText);
+      const hasGujarati = /[\u0A80-\u0AFF]/.test(footerFullText);
+      const hasBengali  = /[\u0980-\u09FF]/.test(footerFullText);
+      const hasTelugu   = /[\u0C00-\u0C7F]/.test(footerFullText);
+      const hasKannada  = /[\u0C80-\u0CFF]/.test(footerFullText);
+
+      let fontFamily = "NotoSans";
+      if      (hasDeva)     fontFamily = "NotoSansDeva";
+      else if (hasTamil)    fontFamily = "NotoSansTamil";
+      else if (hasGujarati) fontFamily = "NotoSansGuj";
+      else if (hasBengali)  fontFamily = "NotoSansBeng";
+      else if (hasTelugu)   fontFamily = "NotoSansTelugu";
+      else if (hasKannada)  fontFamily = "NotoSansKannada";
+
+      // 4c) Calculate footerRatioY from DOM (where footer is in HTML)
+      let footerRatioY = 0.92; // fallback
+      const domFooter =
+        box.querySelector("#storeFooterName") ||
+        box.querySelector("#storeFooterNameFinal");
+
+      if (domFooter) {
+        const boxRect = box.getBoundingClientRect();
+        const footerRect = domFooter.getBoundingClientRect();
+        const footerCenterY =
+          footerRect.top - boxRect.top + footerRect.height / 2;
+        footerRatioY = footerCenterY / boxRect.height;
+      }
+
+      // 4d) Create high-res A4 canvas
+      const canvas = document.createElement("canvas");
+      canvas.width = A4_W;
+      canvas.height = A4_H;
+      const ctx = canvas.getContext("2d");
+
+      // white background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, A4_W, A4_H);
+
+      // draw original SuperHD background (preserve aspect)
+      const ratio = Math.min(A4_W / bg.width, A4_H / bg.height);
+      const drawW = bg.width * ratio;
+      const drawH = bg.height * ratio;
+      const dx = (A4_W - drawW) / 2;
+      const dy = (A4_H - drawH) / 2;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(bg, dx, dy, drawW, drawH);
+
+      // 4e) Compute font size to fit width
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+
+      const len = footerFullText.length;
+      let fontSize;
+      if      (len <= 35) fontSize = 48;
+      else if (len <= 60) fontSize = 44;
+      else if (len <= 85) fontSize = 40;
+      else                fontSize = 36;
+
+      const maxWidth = A4_W * 0.86; // 86% width usable
+
+      while (fontSize > 22) {
+        ctx.font = `900 ${fontSize}px "${fontFamily}", "NotoSans", Arial, sans-serif`;
+        const w = ctx.measureText(footerFullText).width;
+        if (w <= maxWidth) break;
+        fontSize -= 1.5;
+      }
+
+      // 4f) Vertical position: based on DOM ratio + small nudge
+      const footerY = A4_H * footerRatioY + 30; // tweak for slight downward shift
+
+      // final text styles
+      ctx.font = `900 ${fontSize}px "${fontFamily}", "NotoSans", Arial, sans-serif`;
+      ctx.fillStyle = footerTextColor;
+      ctx.strokeStyle = footerTextColor;
+      ctx.lineWidth = 1.4;
+
+      // --- build parts ---
+      const addressPart = hasPhone ? `${footerAddress} | ` : footerAddress;
+      const addressWidth = ctx.measureText(addressPart).width;
+      const phoneWidth   = hasPhone ? ctx.measureText(phoneText).width : 0;
+
+      const iconGap  = (contactIconLoaded && hasPhone) ? 8 : 0;
+      const iconSize = (contactIconLoaded && hasPhone) ? fontSize + 6 : 0;
+
+      // total width of [address | ] + [icon] + [phone]
+      const totalWidth = addressWidth + iconSize + iconGap + phoneWidth;
+
+      // PERFECT CENTER horizontally
+      const startX = A4_W / 2 - totalWidth / 2;
+
+      let nextX = startX;
+
+      // 1) draw ADDRESS + separator (with stroke for weight)
+      if (addressPart) {
+        ctx.strokeText(addressPart, nextX, footerY);
+        ctx.fillText(addressPart, nextX, footerY);
+      }
+      nextX += addressWidth;
+
+      // 2) draw ICON (if any) + PHONE
+      if (hasPhone) {
+        if (contactIconLoaded && iconSize > 0) {
+          const iconX = nextX;
+          const iconY = footerY - iconSize / 2;
+          try {
+            ctx.drawImage(contactIcon, iconX, iconY, iconSize, iconSize);
+          } catch (err) {
+            console.warn("Could not draw contact icon:", err);
+          }
+          nextX = iconX + iconSize + iconGap;
+        }
+        ctx.strokeText(phoneText, nextX, footerY);
+        ctx.fillText(phoneText, nextX, footerY);
+      }
+
+      // 4g) Export canvas → JPEG → PDF
+      const imgData = canvas.toDataURL("image/jpeg", 0.95);
+      const pdf = new jsPDF("p", "mm", "a4");
+      pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+
+      // 4h) File name from address
+      let fname = "Template";
+      if (address && address.trim()) {
+        fname = address.trim().substring(0, 40).replace(/[^a-zA-Z0-9]+/g, "_");
+      }
+      pdf.save(`${fname || "Template"}_PerfectA4.pdf`);
+
+      // small pause for the browser
+      await new Promise(r => setTimeout(r, 150));
+    }
+
+    // 5) Done
+    document.body.removeChild(overlay);
+    alert(`✅ All ${templates.length} templates downloaded in TRUE A4 Ultra HD.`);
+
+  } catch (err) {
+    console.error("downloadAllPerfectA4 error:", err);
+    alert("❌ Error in downloadAllPerfectA4: " + err.message);
+  }
+}
+</script>
+</body>
+</html>
